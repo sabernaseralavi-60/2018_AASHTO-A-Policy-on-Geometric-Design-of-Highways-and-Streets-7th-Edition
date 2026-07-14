@@ -1,0 +1,41 @@
+---
+title: "The Green Book Companion"
+subtitle: "An independent guide to AASHTO's *A Policy on Geometric Design of Highways and Streets*, 2018 (7th Edition)"
+---
+
+## Welcome
+
+Picture two engineers looking at the same empty field. One is planning a quiet residential street where kids will bike to school. The other is planning a rural highway where trucks will run at 65 mph in the rain. Same blank canvas — completely different rules. Somewhere, a single 900-plus-page book tells both engineers, with actual numbers, how sharp a curve can be, how far ahead a driver needs to see, and how wide a lane has to be before someone gets hurt. Engineers call it, affectionately, the **Green Book**.
+
+Most people never read it, because it's dense, it's expensive, and it assumes you already know what a "K-value" is. This site is an attempt to fix that: a chapter-by-chapter guide that follows the *exact* structure of the real book — same ten chapters, same order — but explained in plain language first, with the real design equations turned into sliders you can drag and watch update instantly.
+
+::: {.callout-tip appearance="simple"}
+## Two ways to read this
+- **New to highway design?** Start at [Chapter 1](ch01-new-framework.qmd) and read straight through. Each chapter opens with a plain-language summary before any math shows up — skim those first, drag the sliders, and let the numbers build your intuition.
+- **Already a practicing engineer?** Jump straight to whichever chapter you need from the table below. Every formula is labeled with its home-book citation (e.g. "Green Book §3.2.2"), and the source code behind every calculator is one click away (**"Show the calculation code"**).
+:::
+
+## The ten chapters, at a glance
+
+::: {.gb-chapter-grid}
+[[Chapter 1]{.gb-chapter-num}<br>[New Framework for Geometric Design]{.gb-chapter-title}<br>[The 2018 edition's big idea: context classification, multimodal design, and performance-based flexibility.]{.gb-chapter-desc}](ch01-new-framework.qmd){.gb-chapter-card}
+[[Chapter 2]{.gb-chapter-num}<br>[Design Controls and Criteria]{.gb-chapter-title}<br>[Design speed, design vehicles, driver behavior — the human and vehicle constants every later formula depends on.]{.gb-chapter-desc}](ch02-design-controls.qmd){.gb-chapter-card}
+[[Chapter 3]{.gb-chapter-num}<br>[Elements of Design]{.gb-chapter-title}<br>[The physics chapter: stopping and passing sight distance, curve radius, superelevation, vertical curves.]{.gb-chapter-desc}](ch03-elements-of-design.qmd){.gb-chapter-card}
+[[Chapter 4]{.gb-chapter-num}<br>[Cross-Section Elements]{.gb-chapter-title}<br>[Lanes, shoulders, medians, cross slope — build your own roadway cross section and watch it resize live.]{.gb-chapter-desc}](ch04-cross-section.qmd){.gb-chapter-card}
+[[Chapter 5]{.gb-chapter-num}<br>[Local Roads and Streets]{.gb-chapter-title}<br>[The quietest, lowest-speed end of the network — rural farm roads to residential cul-de-sacs.]{.gb-chapter-desc}](ch05-local-roads.qmd){.gb-chapter-card}
+[[Chapter 6]{.gb-chapter-num}<br>[Collector Roads and Streets]{.gb-chapter-title}<br>[The system's on-ramp: gathering trips from local streets and feeding them toward arterials.]{.gb-chapter-desc}](ch06-collector-roads.qmd){.gb-chapter-card}
+[[Chapter 7]{.gb-chapter-num}<br>[Arterial Roads and Streets]{.gb-chapter-title}<br>[High-volume, access-managed corridors that balance mobility against everything along the curb.]{.gb-chapter-desc}](ch07-arterial-roads.qmd){.gb-chapter-card}
+[[Chapter 8]{.gb-chapter-num}<br>[Freeways]{.gb-chapter-title}<br>[Full access control, grade-separated crossings, and the highest design speeds in the book.]{.gb-chapter-desc}](ch08-freeways.qmd){.gb-chapter-card}
+[[Chapter 9]{.gb-chapter-num}<br>[Intersections]{.gb-chapter-title}<br>[Where every other chapter's decisions collide — sight triangles, turning radii, channelization.]{.gb-chapter-desc}](ch09-intersections.qmd){.gb-chapter-card}
+[[Chapter 10]{.gb-chapter-num}<br>[Grade Separations and Interchanges]{.gb-chapter-title}<br>[Diamonds, cloverleafs, and single-point urban interchanges — how freeways meet everything else.]{.gb-chapter-desc}](ch10-grade-separations.qmd){.gb-chapter-card}
+:::
+
+## What this site is — and isn't
+
+This is an **independent, fan-made study companion**. It follows the chapter structure, terminology, and core design equations of AASHTO's *A Policy on Geometric Design of Highways and Streets, 2018* (7th Edition) — universally nicknamed the "Green Book" — but every explanation, analogy, and worked example on this site has been **written from scratch**, not copied from the source text. Numeric constants used in the calculators (the stopping-sight-distance table, the friction-factor curve, the passing-sight-distance table, and so on) were checked directly against the published book so the numbers are trustworthy, but the surrounding prose is original.
+
+This site is **not** the official publication, is **not affiliated with or endorsed by AASHTO**, and must **not** be used for final engineering design or construction documents. For real projects, use the official Green Book and the judgment of a licensed professional engineer. Every calculator here runs entirely in your browser — nothing you enter is sent anywhere.
+
+## How this project is built
+
+Every page on this site is a [Quarto](https://quarto.org) document with embedded [Observable JS](https://observablehq.com/) — the same reactive, in-browser JavaScript engine used by many modern data-journalism sites. There's no build server and no backend: drag a slider, and the JavaScript sitting next to it recalculates instantly. Source for the whole site is public — see the repository link in the sidebar.

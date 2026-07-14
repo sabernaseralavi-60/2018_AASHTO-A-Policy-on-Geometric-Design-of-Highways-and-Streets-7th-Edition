@@ -1,0 +1,84 @@
+---
+title: "Chapter 1 — New Framework for Geometric Design"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Every previous edition of the Green Book organized itself around a single question: *what kind of road is this?* A road was a freeway, an arterial, a collector, or a local road — and that one label, its **functional classification**, drove almost every design decision that followed. The 7th edition keeps that system but adds a second, independent question that had never been asked so explicitly before: *what kind of place is this road in?*
+
+That second question is answered by a brand-new **context classification** system — five categories describing the built environment a road passes through, completely independent of the road's traffic function:
+
+| Context Class | What it feels like |
+|---|---|
+| **Rural** | Open countryside, farmland, low building density |
+| **Rural Town** | The compact core of a small town along a rural route |
+| **Suburban** | Auto-oriented development, larger setbacks, some pedestrian activity |
+| **Urban** | Higher density, on-street parking, mixed-use frontage |
+| **Urban Core** | Dense downtown cores with heavy pedestrian and transit activity |
+
+Cross five context classes against four functional classes and you get a 20-cell matrix — nineteen of which describe roadway types that actually get built (a freeway running through a "rural town" context is the one practically nonexistent combination, since freeways are almost always routed around small-town cores, not through them). A rural collector and an urban-core collector share a functional label but should almost never share a cross section, a design speed, or a curb-return radius — and for the first time, the book says so explicitly, in Section 1.5.
+
+::: {.callout-important appearance="simple"}
+## The one idea to remember from this whole chapter
+Before 2018, "good design" mostly meant *meeting the minimum numbers in the table*. This edition's headline change is a shift toward **performance-based, context-sensitive design** — the same numeric tools you'll meet in later chapters, but pointed at the question "what does *this* road, in *this* place, actually need?" instead of "does this pass the checklist?"
+:::
+
+## Try it: build a roadway type
+
+Pick a functional class and a context class the way a designer would at the very start of a project, and see which later chapter of this guide covers that combination.
+
+```{ojs}
+//| echo: false
+gbFunctional = [
+  { key: "local", label: "Local Road or Street", chapter: "Chapter 5", link: "ch05-local-roads.qmd" },
+  { key: "collector", label: "Collector Road or Street", chapter: "Chapter 6", link: "ch06-collector-roads.qmd" },
+  { key: "arterial", label: "Arterial Road or Street", chapter: "Chapter 7", link: "ch07-arterial-roads.qmd" },
+  { key: "freeway", label: "Freeway", chapter: "Chapter 8", link: "ch08-freeways.qmd" }
+]
+gbContexts = ["Rural", "Rural Town", "Suburban", "Urban", "Urban Core"]
+
+viewof gbFrameworkPick = Inputs.form({
+  func: Inputs.select(gbFunctional, { label: "Functional class", format: f => f.label, value: gbFunctional[2] }),
+  ctx: Inputs.select(gbContexts, { label: "Context class", value: "Urban" })
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rare = gbFrameworkPick.func.key === "freeway" && gbFrameworkPick.ctx === "Rural Town";
+  return rare
+    ? gbAlert("warning", "Rare combination:", " a freeway rarely runs directly through a rural town core — AASHTO calls this cell out as the one combination that's uncommon in practice, since freeways are typically routed around small-town centers.")
+    : html`<div class="gb-alert gb-alert--good"><strong>Covered in ${gbFrameworkPick.func.chapter}:</strong> a ${gbFrameworkPick.func.label.toLowerCase()} in a ${gbFrameworkPick.ctx.toLowerCase()} context is a common, well-defined design case. See <a href="${gbFrameworkPick.func.link}">${gbFrameworkPick.func.chapter}</a> for its specific design criteria.</div>`;
+}
+```
+
+::: {.gb-formula-note}
+This mirrors Green Book Figure 1-1 — the "Framework for Roadway Design Based on Functional Classification and Roadway Context." The book organizes Chapters 5 through 8 around functional class first, with context-specific guidance nested inside each.
+:::
+
+## Why "flexible design" needed saying out loud
+
+For decades, meeting a design table's minimum values was treated as a reasonable proxy for good performance, mostly because nobody had the crash and operations data to prove otherwise. That's no longer true: research summarized in the AASHTO *Highway Safety Manual* and the TRB *Highway Capacity Manual* now lets designers estimate, with real numbers, how a specific lane width or curve radius will actually affect crash frequency and traffic operations at a specific site. Once you can measure the *effect* of a design choice directly, blindly maximizing every dimension stops making sense — a 12-ft lane on a slow urban street with heavy pedestrian activity isn't automatically "safer" than an 10-ft lane; it just encourages faster traffic and lengthens every crosswalk.
+
+That's the substance behind the phrase **performance-based design**: instead of treating the design tables as pass/fail criteria, use them as a *starting range*, then adjust based on the specific project's crash history, multimodal needs, cost constraints, and context. The 7th edition formalizes this by naming three distinct **project types**, each with a different amount of design latitude:
+
+- **New construction** — a blank right-of-way, so full design flexibility applies with the fewest constraints.
+- **Reconstruction** — an existing corridor being substantially rebuilt; more constraints (existing right-of-way, utilities, structures) but still significant freedom.
+- **Projects on existing roads** — resurfacing, restoration, or minor widening; the least design freedom, and the point where "the sight distance here is technically below the table minimum, but improving it isn't worth the cost or impact" becomes a legitimate, documented engineering judgment rather than a violation.
+
+## Multimodal considerations
+
+The other structural change in this edition is treating **every** travel mode as a first-class design input from the start, rather than retrofitting bicycle and pedestrian accommodations onto a design built for cars. Section 1.6 asks designers to explicitly weigh automobile, truck, transit, bicycle, and pedestrian needs together for every project — which is precisely why a "Complete Streets" mindset now shows up throughout Chapters 4 through 9 rather than being confined to a single specialized chapter.
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+Old approach: *"Highways get wide lanes and gentle curves. Follow the table."*
+New approach: *"What is this street actually for, who else uses it, and what's the smallest, safest design that does the job here?"*
+:::
+
+## What's next
+
+Chapter 2 introduces the specific **design controls** — design speed, design vehicle, driver performance — that every later formula in this guide takes as an input. Chapter 3 then supplies the actual physics: the equations for stopping distance, curve radius, and sight distance that turn "context" and "function" into real numbers on a drawing.

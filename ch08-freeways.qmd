@@ -1,0 +1,68 @@
+---
+title: "Chapter 8 — Freeways"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+A freeway resolves the access-versus-mobility tension that defines [Chapter 7](ch07-arterial-roads.qmd) by simply refusing to compromise: **full control of access**, meaning no driveways, no at-grade intersections, and no direct property access anywhere along the mainline. Every entry and exit happens at a grade-separated interchange (the subject of [Chapter 10](ch10-grade-separations.qmd)), which is what allows freeways to sustain the highest design speeds and the highest traffic volumes of any facility type in the book.
+
+- **General design considerations** (§8.2) cover the freeway-specific cross-section elements that don't really exist elsewhere in the book: full-width paved shoulders on both sides of every lane, wide or physically-barriered medians, and consistent lane-balance rules at every interchange so the number of lanes never drops unexpectedly.
+- **Freeways in rural areas** (§8.3) typically run at the top of the book's design-speed range, often 60–80 mph, with correspondingly generous horizontal and vertical geometry pulled straight from the [Chapter 3](ch03-elements-of-design.qmd) equations.
+- **Freeways in urban areas** (§8.4) fight the same battle at higher volumes and tighter right-of-way — weaving sections, auxiliary lanes, and collector-distributor roads all exist specifically to manage the traffic turbulence created by closely-spaced urban interchanges.
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+Every other functional class in this book is a negotiation between moving traffic and serving adjacent land. A freeway ends the negotiation: it moves traffic, full stop, and every design element exists to protect that one job — which is exactly why it can safely carry traffic at the highest speeds anywhere in the book.
+:::
+
+## Interactive: A Simplified Lane-Count Estimator
+
+The number of through lanes a freeway needs is, at its core, a capacity question: how much traffic has to move through in the peak direction, divided by how much traffic a single lane can actually carry. The real Highway Capacity Manual method accounts for heavy vehicles, terrain, peaking patterns, and more — but the shape of the answer is easy to see with a simplified version.
+
+```{ojs}
+//| echo: false
+viewof fw_inputs = Inputs.form({
+  ddhv: Inputs.range([500, 12000], { value: 4200, step: 100, label: "Directional Design Hourly Volume (veh/h)" }),
+  perLaneCapacity: Inputs.range([1500, 2400], { value: 2000, step: 50, label: "Assumed capacity per lane (pc/h/ln)" })
+})
+```
+
+```{ojs}
+//| echo: false
+fw_lanesExact = fw_inputs.ddhv / fw_inputs.perLaneCapacity
+fw_lanesNeeded = Math.ceil(fw_lanesExact)
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Lanes Needed (rounded up)", fw_lanesNeeded, "lanes", { highlight: true }),
+  statCard("Exact ratio", fw_lanesExact.toFixed(2), "lanes", { sub: "DDHV ÷ per-lane capacity" })
+)
+```
+
+```{ojs}
+//| echo: false
+gbAlert("warning", "Planning-level estimate only:", " the real Highway Capacity Manual procedure adjusts per-lane capacity for heavy-vehicle percentage, terrain, driver population, and peak-hour factor — this widget only shows the core relationship between demand and capacity, not a substitute for a full capacity analysis.")
+```
+
+::: {.gb-formula-note}
+Freeway base capacity under ideal free-flow conditions is commonly cited around 2,000–2,400 passenger cars per hour per lane; real-world usable capacity is almost always lower once trucks, grades, and imperfect free-flow conditions are accounted for — which is exactly why the slider defaults below the ideal maximum.
+:::
+
+## Cross section: the freeway-specific elements
+
+Two cross-section features show up on freeways and essentially nowhere else in the functional-classification hierarchy:
+
+- **Full-width paved shoulders on both sides of every direction of travel** — usually 10 to 12 ft on the outer (right) side and a narrower width on the inner (left, median-side) shoulder — giving disabled vehicles a place to stop completely clear of the through lanes at the highest speeds in the book.
+- **Median treatment built around high-speed crash containment**, ranging from wide grassed/depressed medians on rural freeways to physical median barriers where right-of-way is constrained, particularly common on urban freeways where median width is often the first thing sacrificed to fit more through lanes.
+
+## Weaving, auxiliary lanes, and the urban freeway problem
+
+Urban freeways pack interchanges close enough together that a driver entering at one ramp and exiting at the very next one has to cross the entire width of merging and diverging traffic in a short distance — a maneuver called **weaving**. This chapter's urban-freeway guidance leans heavily on tools that manage that turbulence: **auxiliary lanes** that extend an on-ramp's added lane through to the next off-ramp so weaving traffic has a dedicated lane rather than fighting through traffic, and **collector-distributor roads** that pull all the entering and exiting movements for a cluster of closely-spaced ramps onto a separate parallel roadway, keeping the mainline itself free of that turbulence entirely.
+
+## What's next
+
+[Chapter 9](ch09-intersections.qmd) steps back down from the freeway's fully grade-separated world to the opposite extreme: at-grade intersections, where every functional class from local street to arterial has to resolve conflicting movements using sight distance and geometry rather than by simply separating traffic in space.

@@ -1,0 +1,101 @@
+---
+title: "Chapter 10 — Grade Separations and Interchanges"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Chapter 9 solved conflicting movements with sight distance and channelization — drivers still cross paths, just carefully. Chapter 10 solves the same problem by removing the conflict entirely: a **grade separation** simply puts one roadway above the other, and an **interchange** adds the ramps that let traffic move between them. It's the longest chapter in the book by page count, largely because "how do I connect two roads that cross at different elevations" turns out to have dozens of reasonable answers depending on traffic volumes, available right-of-way, and the crossroad's own function.
+
+- **Warrants for interchanges and grade separations** (§10.2) — the chapter opens by asking when grade separation is even justified in the first place, since it is by far the most expensive way to resolve an intersection. Traffic volume, crash history, terrain, and the value of uninterrupted freeway flow all factor into the decision.
+- **Grade separation structures** (§10.8) covers the bridges and their vertical/horizontal clearance requirements — independent of whether ramps are ever added at all. Sometimes a crossing is separated in grade purely to remove a dangerous or congested at-grade conflict, with no interchange ramps at all.
+- **Interchanges** (§10.9) is where most of the chapter's length lives: a catalog of interchange configurations, each a different answer to the trade-off between right-of-way footprint, capacity, cost, and how intuitively drivers can navigate it.
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+An intersection asks drivers to take turns. An interchange asks the *road* to take turns instead — building enough extra pavement, in enough dimensions, that no two traffic streams ever have to occupy the same space at the same time. That extra pavement is expensive, which is why this chapter spends so much effort matching the *right* interchange type to the traffic volumes actually present.
+:::
+
+## Interactive: Comparing Interchange Types
+
+```{ojs}
+//| echo: false
+gs_types = [
+  {
+    key: "diamond",
+    name: "Diamond Interchange",
+    footprint: 2, capacity: 3, driverIntuitiveness: 5,
+    note: "The most common, most compact, and most intuitive interchange type — a simple pair of ramps on each side connecting the freeway to an at-grade crossroad. Works well at low-to-moderate crossroad volumes, but the two ramp terminals become standard signalized or stop-controlled intersections, which can bottleneck at higher volumes."
+  },
+  {
+    key: "spdi",
+    name: "Single-Point Diamond Interchange (SPDI)",
+    footprint: 3, capacity: 4, driverIntuitiveness: 3,
+    note: "Collapses both ramp terminals into a single large signalized intersection beneath (or above) the freeway. Handles significantly higher crossroad volumes than a conventional diamond in a similar footprint, at the cost of a more complex, less intuitive single intersection for drivers and designers alike."
+  },
+  {
+    key: "ddi",
+    name: "Diverging Diamond Interchange (DDI)",
+    footprint: 2, capacity: 4, driverIntuitiveness: 2,
+    note: "Temporarily shifts crossroad traffic to the left side of the road through the interchange, letting left turns onto the freeway ramps happen without crossing opposing traffic at a signal. Compact and efficient, but genuinely disorients first-time drivers, who have to consciously trust the geometry over their instincts."
+  },
+  {
+    key: "cloverleaf",
+    name: "Cloverleaf Interchange",
+    footprint: 5, capacity: 3, driverIntuitiveness: 4,
+    note: "Uses full loop ramps to handle every movement without a single signal, at the cost of a very large footprint and the classic cloverleaf problem: a vehicle exiting one loop ramp merges almost immediately with a vehicle entering the next, forcing a weaving maneuver addressed with collector-distributor roads (see Chapter 8)."
+  },
+  {
+    key: "directional",
+    name: "Directional / Semi-Directional Interchange",
+    footprint: 5, capacity: 5, driverIntuitiveness: 4,
+    note: "Used at freeway-to-freeway junctions carrying very high volumes — flowing, high-speed ramps that keep every movement close to freeway speed, at the highest right-of-way and structural cost of any configuration in this list."
+  }
+]
+
+viewof gs_pick = Inputs.select(gs_types, { label: "Interchange type", format: t => t.name, value: gs_types[0] })
+```
+
+```{ojs}
+//| echo: false
+gbAlert("good", gs_pick.name + ":", " " + gs_pick.note)
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 500,
+  height: 220,
+  marginLeft: 130,
+  x: { label: "← smaller/lower · larger/higher →", domain: [0, 5], ticks: [] },
+  y: { label: null },
+  marks: [
+    Plot.barX([
+      { metric: "Right-of-way footprint", value: gs_pick.footprint },
+      { metric: "Crossroad capacity", value: gs_pick.capacity },
+      { metric: "Driver intuitiveness", value: gs_pick.driverIntuitiveness }
+    ], { x: "value", y: "metric", fill: gbPalette.violet })
+  ]
+})
+```
+
+::: {.gb-formula-note}
+Ratings are illustrative (1–5 scale) to show each configuration's shape of trade-offs, not precise AASHTO metrics. The real decision (Green Book §10.9 and the warrants in §10.2) weighs projected crossroad and freeway volumes, available right-of-way, adjacent land use, and cost together — there is no single "best" interchange type independent of context.
+:::
+
+## Warrants: when is an interchange worth it?
+
+Grade separation is, almost without exception, the single most expensive way to resolve a roadway crossing in this entire book — a structure, embankments or retaining walls, and (for a full interchange) an entire system of ramps. Section 10.2's warrants exist to keep that cost honest: high crossing traffic volumes, a documented crash pattern at an existing at-grade crossing, unfavorable terrain that makes an at-grade solution impractical anyway, or — on a freeway specifically — the simple fact that a freeway's whole purpose (uninterrupted, high-speed flow) is incompatible with any at-grade crossing at all, warrant included or not.
+
+## Ramp design: the connective tissue
+
+Every interchange type above is really just a different arrangement of the same basic building block: a **ramp**, designed with its own speed-change (acceleration or deceleration) lane, its own minimum curve radius pulled from the [Chapter 3](ch03-elements-of-design.qmd) toolkit at a ramp-appropriate design speed, and a merge or diverge point engineered so a vehicle can smoothly join or leave the mainline traffic stream. Ramp design speed is typically well below the mainline freeway's design speed — a driver is expected to be actively slowing down or speeding up through most of a ramp's length, not holding a constant high speed the way they would on the freeway itself.
+
+## Stage development and economics
+
+Interchanges are rarely built to their ultimate configuration on day one. Section 10.6 (Stage Development) and 10.7 (Economic Factors) address a very practical reality: a simple diamond interchange built today, on a corridor expected to grow substantially, can often be designed so that a more complex configuration (an SPDI, or additional loop ramps) can be added later without demolishing the original structure — trading a larger up-front cost for a smaller total lifecycle cost, or vice versa, depending on how confidently future volumes can be predicted.
+
+## The book, end to end
+
+That closes out all ten chapters of the Green Book's core structure, in the same order the book itself presents them: from the [conceptual framework](ch01-new-framework.qmd) that opens the book, through the [design controls](ch02-design-controls.qmd) and [physics](ch03-elements-of-design.qmd) that underpin everything else, out through [cross sections](ch04-cross-section.qmd) and the four [functional classes](ch05-local-roads.qmd), and finally to the two ways roads resolve conflicting movements: [intersections](ch09-intersections.qmd) and grade-separated interchanges. See the [References](references.qmd) page for further reading and a glossary of terms used throughout this guide.

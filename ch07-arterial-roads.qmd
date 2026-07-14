@@ -1,0 +1,96 @@
+---
+title: "Chapter 7 — Arterial Roads and Streets"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Arterials carry the heaviest traffic loads of any facility that still allows substantial direct property access — and that combination is exactly what makes this chapter's central design problem so persistent: **mobility and access are in direct tension, and every arterial design decision is really a decision about which one wins at a given location.** A rural arterial connecting two cities leans hard toward mobility (higher design speed, longer spacing between intersections); an urban arterial lined with shops and offices leans harder toward access (more frequent signals, on-street parking, dedicated turn lanes) — and most real arterials sit somewhere between the two, context by context.
+
+- **Arterials in rural areas** (§7.2) are designed with generous sight distance and relatively high design speeds, since they're often the highest-speed non-freeway option connecting communities across longer distances.
+- **Arterials in urban areas** (§7.3) shift emphasis toward managing the friction created by driveways, cross streets, and turning traffic — which is where **access management** and **median design** become the chapter's defining topics.
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+A freeway (Chapter 8) refuses access entirely to protect speed. A local street (Chapter 5) welcomes access and gives up on speed. An arterial is the facility that has to do both jobs at once, on the same roadway, and the tools in this chapter — medians, turn lanes, driveway spacing, signal spacing — are the compromises that make that possible.
+:::
+
+## Interactive: Median Treatment Trade-offs
+
+Urban arterials generally choose from three median treatments. Pick one to see its main trade-offs.
+
+```{ojs}
+//| echo: false
+ar_medians = [
+  {
+    key: "twltl",
+    name: "Two-Way Left-Turn Lane (TWLTL)",
+    access: 5, safety: 2, capacity: 3,
+    note: "Maximizes driveway and side-street access — any vehicle can turn left from either direction using the shared center lane. Simple and flexible, but offers no physical separation between opposing traffic and no pedestrian refuge."
+  },
+  {
+    key: "raised",
+    name: "Raised (Non-Traversable) Median",
+    access: 2, safety: 5, capacity: 4,
+    note: "Physically blocks left turns and crossing movements except at designated median openings. Substantially reduces crash frequency and severity, and can double as a pedestrian refuge — at the cost of forcing some trips into out-of-direction U-turns."
+  },
+  {
+    key: "flush",
+    name: "Flush (Painted) Median",
+    access: 4, safety: 3, capacity: 3,
+    note: "A painted, traversable median offering a middle ground: some separation of opposing traffic and occasional turn storage, without fully committing to either the flexibility of a TWLTL or the control of a raised median."
+  },
+  {
+    key: "undivided",
+    name: "Undivided (No Median)",
+    access: 5, safety: 1, capacity: 2,
+    note: "Simplest and narrowest cross section, but offers the least crash protection — left-turning vehicles block the through lane behind them, and there is no pedestrian refuge at all."
+  }
+]
+
+viewof ar_pick = Inputs.select(ar_medians, { label: "Median treatment", format: m => m.name, value: ar_medians[1] })
+```
+
+```{ojs}
+//| echo: false
+gbAlert("good", ar_pick.name + ":", " " + ar_pick.note)
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 500,
+  height: 220,
+  marginLeft: 90,
+  x: { label: "← lower · higher →", domain: [0, 5], ticks: [] },
+  y: { label: null },
+  marks: [
+    Plot.barX([
+      { metric: "Access for driveways/turns", value: ar_pick.access },
+      { metric: "Crash safety", value: ar_pick.safety },
+      { metric: "Through-traffic capacity", value: ar_pick.capacity }
+    ], { x: "value", y: "metric", fill: gbPalette.blue })
+  ]
+})
+```
+
+::: {.gb-formula-note}
+Ratings are illustrative (1–5 scale) to show the *shape* of the trade-off, not precise AASHTO figures — the real book presents this as qualitative guidance (Green Book §7.3 and Table 4-2) rather than a numeric score, since the right choice depends heavily on context, adjacent land use, and crash history.
+:::
+
+## Access management: the arterial's core design problem
+
+Every driveway, cross street, or median opening along an arterial is a location where a through vehicle might suddenly meet a turning one — so the number and spacing of those access points is, in a very real sense, a safety decision disguised as a land-use decision. **Access management** techniques covered in this chapter include:
+
+- **Driveway spacing standards**, scaled to the arterial's design speed (higher speeds need longer spacing to give drivers time to react to a vehicle entering or leaving a driveway).
+- **Corner clearance** — keeping driveways a minimum distance from intersections so turning and through movements don't conflict with each other at the same location.
+- **Signal spacing and coordination**, so through traffic can move in reasonably efficient "platoons" rather than stopping at every single block.
+
+## Rural arterials: sight distance at higher speeds
+
+On the rural side of the chapter, the emphasis shifts back toward the sight-distance and alignment tools from [Chapter 3](ch03-elements-of-design.qmd), simply applied at the higher design speeds arterials typically carry between communities. Passing sight distance in particular becomes a recurring design concern on two-lane rural arterials, for exactly the reasons explored in Chapter 3's passing-sight-distance calculator.
+
+## What's next
+
+[Chapter 8](ch08-freeways.qmd) covers freeways — the functional class that resolves the access-versus-mobility tension by eliminating direct access altogether.

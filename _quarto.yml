@@ -1,0 +1,46 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "The Green Book Companion"
+  subtitle: "An Independent Guide to AASHTO's A Policy on Geometric Design of Highways and Streets, 2018 (7th Edition)"
+  date: today
+  reader-mode: true
+  page-footer:
+    left: "An independent, fan-made educational companion — not an AASHTO publication."
+    right: "Built with Quarto + Observable JS"
+  site-url: "https://sabernaseralavi-60.github.io/2018_AASHTO-A-Policy-on-Geometric-Design-of-Highways-and-Streets-7th-Edition/"
+  repo-url: "https://github.com/sabernaseralavi-60/2018_AASHTO-A-Policy-on-Geometric-Design-of-Highways-and-Streets-7th-Edition"
+  repo-actions: [issue]
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - ch01-new-framework.qmd
+    - ch02-design-controls.qmd
+    - ch03-elements-of-design.qmd
+    - ch04-cross-section.qmd
+    - ch05-local-roads.qmd
+    - ch06-collector-roads.qmd
+    - ch07-arterial-roads.qmd
+    - ch08-freeways.qmd
+    - ch09-intersections.qmd
+    - ch10-grade-separations.qmd
+    - references.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show the calculation code"
+    code-tools: true
+    anchor-sections: true
+    fig-align: center
+    smooth-scroll: true
+    number-depth: 2

@@ -1,0 +1,47 @@
+```{ojs}
+//| echo: false
+function statCard(label, value, unit, opts = {}) {
+  const { highlight = false, sub = null } = opts;
+  return html`<div class="stat-card${highlight ? " stat-card--highlight" : ""}">
+    <div class="stat-card-label">${label}</div>
+    <div class="stat-card-value">${value}<span class="stat-card-unit">${unit}</span></div>
+    ${sub ? html`<div class="stat-card-sub">${sub}</div>` : ""}
+  </div>`;
+}
+
+function statRow(...cards) {
+  return html`<div class="stat-row">${cards}</div>`;
+}
+
+function gbAlert(kind, title, body) {
+  const cls = kind === "warning" ? "gb-alert gb-alert--warning" : kind === "good" ? "gb-alert gb-alert--good" : "gb-alert";
+  return html`<div class="${cls}"><strong>${title}</strong>${body}</div>`;
+}
+
+function dataTable(rows, columns) {
+  return html`<details class="gb-datatable"><summary>Show underlying data table (${rows.length} rows)</summary>
+    <table>
+      <thead><tr>${columns.map(c => html`<th>${c.label}</th>`)}</tr></thead>
+      <tbody>
+        ${rows.map(r => html`<tr>${columns.map(c => html`<td>${c.fmt ? c.fmt(r[c.key]) : r[c.key]}</td>`)}</tr>`)}
+      </tbody>
+    </table>
+  </details>`;
+}
+
+function gbInterp(table, x) {
+  if (x <= table[0][0]) return table[0][1];
+  if (x >= table[table.length - 1][0]) return table[table.length - 1][1];
+  for (let i = 0; i < table.length - 1; i++) {
+    const [x0, y0] = table[i], [x1, y1] = table[i + 1];
+    if (x >= x0 && x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+}
+
+// Fixed, validated categorical palette — assigned in order, never re-cycled.
+gbPalette = ({
+  blue: "#2a78d6", aqua: "#1baf7a", yellow: "#eda100", green: "#008300",
+  violet: "#4a3aa7", red: "#e34948", magenta: "#e87ba4", orange: "#eb6834"
+})
+gbCategorical = [gbPalette.blue, gbPalette.aqua, gbPalette.yellow, gbPalette.green, gbPalette.violet, gbPalette.red, gbPalette.magenta, gbPalette.orange]
+```

@@ -1,0 +1,127 @@
+---
+title: "Chapter 4 — Cross-Section Elements"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Chapter 4 zooms out from the *centerline* geometry of [Chapter 3](ch03-elements-of-design.qmd) to the full **width** of the roadway — every element you'd see if you sliced straight across the road and looked at the cut face: travel lanes, shoulders, medians, curbs, sidewalks, and the cross slopes that drain water off all of it.
+
+- **Travel lane width** typically ranges from **9 to 12 ft**, narrower on low-speed urban and local streets (where narrower lanes help calm traffic and shorten pedestrian crossings) and wider on higher-speed rural and freeway facilities (where the extra margin buys recovery room for a drifting vehicle).
+- **Shoulders** serve double duty — a refuge for disabled vehicles and a lateral buffer that measurably improves comfort and safety, with width scaled to traffic volume, speed, and truck percentage.
+- **Cross slope** exists purely to shed water: AASHTO recommends **1.5–2%** for paved travel lanes (steeper in heavy-rainfall regions, up to 2.5% or, in multi-lane cases, 4%) and a noticeably steeper **2–6%** for unpaved surfaces, since gravel and earth don't drain nearly as efficiently as pavement.
+- **Medians** separate opposing traffic on multi-lane facilities; their width interacts directly with the intersection sight-distance and left-turn calculations you'll see in [Chapter 9](ch09-intersections.qmd).
+- The 7th edition folds in explicit guidance for **bicycle facilities and pedestrian accommodation** as core cross-section elements — a direct expression of the multimodal, context-sensitive philosophy introduced in [Chapter 1](ch01-new-framework.qmd).
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+Chapter 3 decides where the road *goes*. Chapter 4 decides how *wide* it is once it gets there — and every foot of extra width is a foot of construction cost, stormwater to manage, and distance a pedestrian has to cross.
+:::
+
+## Interactive: Cross-Section Builder
+
+Build a roadway cross section from the same building blocks a designer uses, and watch the total paved width update live.
+
+```{ojs}
+//| echo: false
+viewof cs_inputs = Inputs.form({
+  lanesPerDir: Inputs.range([1, 4], { value: 2, step: 1, label: "Travel Lanes per Direction" }),
+  laneWidth: Inputs.range([9, 12], { value: 11, step: 0.5, label: "Lane Width (ft)" }),
+  shoulderWidth: Inputs.range([0, 12], { value: 6, step: 0.5, label: "Shoulder Width, each side (ft)" }),
+  medianWidth: Inputs.range([0, 60], { value: 16, step: 1, label: "Median Width (ft) — 0 = undivided" }),
+  crossSlope: Inputs.range([1.5, 6], { value: 2, step: 0.5, label: "Travel-Lane Cross Slope (%)" })
+})
+```
+
+```{ojs}
+//| echo: false
+cs_travelWidthOneDir = cs_inputs.lanesPerDir * cs_inputs.laneWidth
+cs_totalTravelWidth = 2 * cs_travelWidthOneDir
+cs_totalShoulderWidth = 2 * cs_inputs.shoulderWidth
+cs_totalWidth = cs_totalTravelWidth + cs_totalShoulderWidth + cs_inputs.medianWidth
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Total Cross-Section Width", cs_totalWidth.toFixed(1), "ft", { highlight: true }),
+  statCard("Travel Lanes (both directions)", cs_totalTravelWidth.toFixed(1), "ft", { sub: `${cs_inputs.lanesPerDir * 2} lanes total` }),
+  statCard("Shoulders (both sides)", cs_totalShoulderWidth.toFixed(1), "ft"),
+  statCard("Median", cs_inputs.medianWidth.toFixed(1), "ft")
+)
+```
+
+```{ojs}
+//| echo: false
+{
+  const scale = 8;
+  const laneW = cs_inputs.laneWidth * scale, shW = cs_inputs.shoulderWidth * scale, medW = cs_inputs.medianWidth * scale;
+  const totalW = cs_totalWidth * scale;
+  const H = 90, svgH = 150;
+  const segs = [];
+  let x = 0;
+  segs.push({ x0: x, x1: x + shW, fill: gbPalette.yellow, label: "Shoulder" }); x += shW;
+  for (let i = 0; i < cs_inputs.lanesPerDir; i++) { segs.push({ x0: x, x1: x + laneW, fill: gbPalette.blue, label: "Lane" }); x += laneW; }
+  if (medW > 0) { segs.push({ x0: x, x1: x + medW, fill: gbPalette.green, label: "Median" }); x += medW; }
+  for (let i = 0; i < cs_inputs.lanesPerDir; i++) { segs.push({ x0: x, x1: x + laneW, fill: gbPalette.blue, label: "Lane" }); x += laneW; }
+  segs.push({ x0: x, x1: x + shW, fill: gbPalette.yellow, label: "Shoulder" }); x += shW;
+
+  const rects = segs.map(s => svg`<rect x="${s.x0}" y="${(svgH-H)/2}" width="${s.x1 - s.x0}" height="${H}" fill="${s.fill}" fill-opacity="0.55" stroke="currentColor" stroke-opacity="0.25"></rect>`);
+  const clX = shW + (cs_inputs.lanesPerDir * laneW) + medW / 2;
+
+  return html`<div class="gb-diagram-frame">
+    <svg width="${Math.max(totalW, 300)}" height="${svgH}" viewBox="0 0 ${Math.max(totalW,300)} ${svgH}">
+      ${rects}
+      <line x1="${clX}" y1="${(svgH-H)/2 - 6}" x2="${clX}" y2="${(svgH-H)/2 + H + 6}" stroke="currentColor" stroke-dasharray="6,4" stroke-opacity="0.6"></line>
+      <text x="4" y="14" font-size="11" fill="currentColor" opacity="0.7">← ${cs_inputs.shoulderWidth} ft shoulder</text>
+      <text x="${totalW - 4}" y="14" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">shoulder ${cs_inputs.shoulderWidth} ft →</text>
+    </svg>
+    <div style="font-size:0.85rem;color:var(--gb-ink-2);margin-top:0.35rem;">
+      Drawn to scale (not to height) — blue = travel lanes, yellow = shoulders, green = median. Dashed line marks the roadway centerline.
+    </div>
+  </div>`;
+}
+```
+
+### Sensitivity: Total Width vs. Number of Lanes, across lane widths
+
+```{ojs}
+//| echo: false
+cs_laneWidthSet = [9, 10, 11, 12]
+cs_lanesRange = d3.range(1, 5)
+cs_sensData = cs_laneWidthSet.flatMap(lw =>
+  cs_lanesRange.map(n => ({ Lanes: n, Width: 2 * n * lw + cs_totalShoulderWidth + cs_inputs.medianWidth, LaneWidth: lw + " ft lanes" }))
+)
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 380,
+  marginLeft: 60,
+  x: { label: "Travel Lanes per Direction →", domain: [1, 4], ticks: [1,2,3,4] },
+  y: { label: "↑ Total Cross-Section Width (ft)", grid: true },
+  color: { legend: true, label: "", domain: cs_laneWidthSet.map(lw => lw + " ft lanes"), range: gbCategorical },
+  marks: [
+    Plot.line(cs_sensData, { x: "Lanes", y: "Width", stroke: "LaneWidth", strokeWidth: 2 }),
+    Plot.dot(cs_sensData, { x: "Lanes", y: "Width", stroke: "LaneWidth", r: 3 }),
+    Plot.ruleX([cs_inputs.lanesPerDir], { stroke: "currentColor", strokeOpacity: 0.3, strokeDasharray: "4,4" })
+  ]
+})
+```
+
+::: {.gb-formula-note}
+Holding shoulder and median widths fixed at your current calculator settings — only lane count and lane width vary across this chart.
+:::
+
+## Medians, curbs, and the rest of the cross section
+
+A **median** does more than separate opposing traffic — a sufficiently wide one can store a left-turning vehicle clear of through traffic, host a pedestrian refuge island, or carry stormwater drainage. AASHTO distinguishes **raised**, **depressed**, and **flush (painted)** medians, each with different safety and drainage trade-offs: a depressed median is excellent at containing stormwater and absorbing errant vehicles, but complicates any future addition of a continuous left-turn lane, while a flush median offers maximum flexibility at the cost of not physically preventing a crossover crash.
+
+**Curbs** shift the safety conversation entirely: an unmounted curb face can itself become a hazard for a vehicle traveling at higher speed, which is why curbs are far more common on low-speed urban and local streets than on higher-speed rural and freeway cross sections. Where curbs, sidewalks, and bicycle facilities do appear, the 7th edition's multimodal emphasis (see [Chapter 1](ch01-new-framework.qmd)) treats their widths as core cross-section decisions rather than an afterthought bolted on at the edge of the pavement.
+
+## What's next
+
+Chapters 5 through 8 apply everything so far — design speed, sight distance, curve geometry, cross section — to the Green Book's four functional classes in turn, starting with the quietest end of the network: [Chapter 5, Local Roads and Streets](ch05-local-roads.qmd).

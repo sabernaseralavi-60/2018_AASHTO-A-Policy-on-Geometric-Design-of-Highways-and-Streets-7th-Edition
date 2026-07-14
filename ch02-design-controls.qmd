@@ -1,0 +1,117 @@
+---
+title: "Chapter 2 — Design Controls and Criteria"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Think of Chapter 2 as the **cast of characters** for every design decision that follows: *who* is driving, *what* they're driving, and *how fast* they're allowed to go. Every formula in Chapters 3, 4, and 9 of this guide takes at least one of these as an input.
+
+- **Design speed** is a selected speed used to determine the geometric design features of the roadway. It should be a realistic reflection of how people will actually drive the finished road — heavily influenced by context class, terrain, and the roadway's functional purpose — rather than an aspirational number nobody will obey. Designers are increasingly encouraged to check a road's *operating speed* (the actual 85th-percentile speed drivers choose) against the design speed after construction, rather than assuming the two will automatically match.
+- **The design vehicle** is the largest vehicle expected to use a facility with some regularity. Its length, width, and — critically — its **minimum turning radius** directly size intersection curb returns, turning-roadway widths, and lane widths on curves. A residential cul-de-sac is designed around a single-unit fire truck; a highway interchange ramp is designed around a WB-67 tractor-semitrailer.
+- **Driver performance** sets the human constants baked into every sight-distance formula in Chapter 3: how long it takes an alert driver to perceive a hazard and react (2.5 seconds is the design value), and how hard most drivers are willing to brake on wet pavement (about a third of a "g," or 11.2 ft/s²).
+- **Sight distance** is introduced here as a *design control* with four flavors — stopping, decision, passing, and intersection sight distance — each answering "how far ahead must a driver be able to see?" for a different task. This chapter explains *why* each one exists; [Chapter 3](ch03-elements-of-design.qmd) supplies the closed-form equations, and [Chapter 9](ch09-intersections.qmd) covers the intersection case.
+- **Traffic characteristics and capacity** (level of service, design hourly volume) determine how many lanes a facility needs, which interacts directly with the cross-section decisions in [Chapter 4](ch04-cross-section.qmd).
+- **Access management, pedestrians, bicyclists, and safety** round out the chapter — reflecting the multimodal emphasis introduced as a structural principle in [Chapter 1](ch01-new-framework.qmd).
+
+::: {.callout-tip appearance="simple"}
+## Try it yourself
+A rural two-lane highway is being resurfaced and widened. Trucks rarely use it except for the occasional farm delivery. Which design vehicle would you pick below — a WB-67 interstate semitrailer, or something smaller? What happens to the curb-return radius at the one intersection on the route if you *over-design* for the WB-67 anyway? (Hint: bigger design vehicle → bigger minimum turning radius → wider, faster-feeling intersection, even where it isn't needed.)
+:::
+
+## Interactive: Design Vehicle Explorer
+
+Every intersection radius, turning-roadway width, and many lane widths trace back to one decision: **which vehicle has to be able to turn here without running over the curb?** Pick a design vehicle below to see its real AASHTO dimensions (Table 2-4a) and a rough top-down footprint sketch.
+
+```{ojs}
+//| echo: false
+gbVehicles = ([
+  { key: "P",         name: "Passenger Car (P)",                     length: 19.0, width: 7.0,  wheelbase: 11.0, radius: 24.0,  desc: "The baseline design vehicle for local streets and low-volume roads." },
+  { key: "SU-30",      name: "Single-Unit Truck (SU-30)",             length: 30.0, width: 8.0,  wheelbase: 20.0, radius: 42.0,  desc: "Delivery trucks, single-unit dump trucks — common on collectors and urban streets." },
+  { key: "BUS-40",     name: "Intercity Bus / Motor Coach (BUS-40)",  length: 40.5, width: 8.5,  wheelbase: 25.3, radius: 42.8,  desc: "Motor coaches on arterials and highways serving intercity routes." },
+  { key: "CITY-BUS",   name: "City Transit Bus (CITY-BUS)",           length: 40.0, width: 8.5,  wheelbase: 25.0, radius: 42.0,  desc: "Fixed-route transit — governs bus-bay and urban intersection geometry." },
+  { key: "S-BUS36",    name: "Conventional School Bus (S-BUS 36)",    length: 35.8, width: 8.0,  wheelbase: 21.3, radius: 38.9,  desc: "Sizes turning movements at schools and residential collector intersections." },
+  { key: "WB-40",      name: "Intermediate Semitrailer (WB-40)",      length: 45.5, width: 8.0,  wheelbase: 38.0, radius: 40.0,  desc: "Shorter tractor-trailer combination used on urban and suburban streets." },
+  { key: "WB-62",      name: "Interstate Semitrailer (WB-62)",        length: 69.0, width: 8.5,  wheelbase: 60.5, radius: 45.0,  desc: "The standard interstate tractor-semitrailer (STAA design vehicle)." },
+  { key: "WB-67",      name: "Interstate Semitrailer (WB-67)",        length: 73.5, width: 8.5,  wheelbase: 65.0, radius: 45.0,  desc: "The larger STAA semitrailer — AASHTO's recommended minimum for most freeway ramps." },
+  { key: "MH",         name: "Motor Home (MH)",                       length: 30.0, width: 8.0,  wheelbase: 20.0, radius: 40.0,  desc: "Recreational vehicles on rural and scenic routes." }
+])
+
+viewof gbVehicleChoice = Inputs.select(gbVehicles, {
+  label: "Design vehicle",
+  format: v => v.name,
+  value: gbVehicles[6]
+})
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Overall Length", gbVehicleChoice.length.toFixed(1), "ft", { highlight: true }),
+  statCard("Overall Width", gbVehicleChoice.width.toFixed(1), "ft"),
+  statCard("Wheelbase", gbVehicleChoice.wheelbase.toFixed(1), "ft"),
+  statCard("Min. Design Turning Radius", gbVehicleChoice.radius.toFixed(1), "ft", { sub: "≈ centerline radius; consult Table 2-5 for exact figures" })
+)
+```
+
+```{ojs}
+//| echo: false
+{
+  const L = gbVehicleChoice.length, W = gbVehicleChoice.width;
+  const pad = 12;
+  const scale = 380 / (L + 2 * pad);
+  const svgW = (L + 2 * pad) * scale;
+  const svgH = Math.max(120, (W + 2 * pad + 30) * scale);
+  const bodyX = pad * scale, bodyY = (svgH / scale - W) / 2 * scale;
+  const bodyW = L * scale, bodyH = W * scale;
+  return html`<div class="gb-diagram-frame">
+    <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">
+      <rect x="${bodyX}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="${6 * scale / 20}"
+            fill="${gbPalette.blue}" fill-opacity="0.18" stroke="${gbPalette.blue}" stroke-width="2"></rect>
+      <line x1="${bodyX}" y1="${bodyY + bodyH/2}" x2="${bodyX + bodyW}" y2="${bodyY + bodyH/2}"
+            stroke="${gbPalette.blue}" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"></line>
+      <text x="${svgW/2}" y="${svgH - 6}" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">
+        ${L.toFixed(1)} ft long × ${W.toFixed(1)} ft wide (drawn to scale)
+      </text>
+    </svg>
+    <div style="font-size:0.85rem;color:var(--gb-ink-2);margin-top:0.35rem;">${gbVehicleChoice.desc}</div>
+  </div>`;
+}
+```
+
+::: {.gb-formula-note}
+Dimensions are drawn from AASHTO Table 2-4a (U.S. Customary Units). Minimum design turning radii are commonly-cited representative values for illustration — for final design, use the exact figures and offtracking templates in Green Book Table 2-5 and Section 2.8.2.
+:::
+
+## Design speed: picking a number that matches reality
+
+A design speed that's too high for its context produces a road that *feels* safe to drive fast on regardless of what the posted limit says — wide lanes, gentle curves, and generous sight lines all subconsciously invite higher speeds. A design speed that's too low for the traffic it actually attracts produces the opposite problem: drivers who exceed the geometry's design assumptions on every curve. Matching design speed to context is, in a real sense, the single highest-leverage decision in the whole book, because it is the one number every later chapter's formulas take as their primary input.
+
+## Driver performance: the human constants
+
+Two numbers recur throughout this guide's calculators, and both come from driver-performance research summarized in this chapter:
+
+- **2.5-second brake reaction time** — the interval AASHTO uses between a driver first perceiving a hazard and actually pressing the brake pedal. It's deliberately conservative: most alert drivers react in under a second, but this value is chosen to cover roughly the 90th percentile of drivers under normal (non-emergency-alerted) conditions.
+- **11.2 ft/s² comfortable deceleration rate** — roughly a third of gravitational acceleration. It's the braking rate about 90 percent of drivers can sustain on a wet surface without losing steering control, not the maximum a car's brakes can physically produce.
+
+You'll see both constants again as adjustable sliders in the [Stopping Sight Distance calculator](ch03-elements-of-design.qmd#key-equations) in Chapter 3.
+
+## Sight distance: a preview of Chapter 3
+
+| Type | The question it answers | Where the formula lives |
+|---|---|---|
+| **Stopping (SSD)** | Can a driver see far enough ahead to stop before hitting something in the road? | Ch. 3, §3.2.2 |
+| **Decision** | In a complex situation (a gore, a multi-lane intersection), how much *extra* distance does a driver need to detect, decide, and maneuver rather than just brake? | Ch. 3, §3.2.3 |
+| **Passing (PSD)** | On a two-lane road, can a driver see far enough to safely pass a slower vehicle? | Ch. 3, §3.2.4 |
+| **Intersection (ISD)** | Can a driver stopped at a minor-road approach see enough of the major road to enter or cross safely? | Ch. 9, §9.5 |
+
+## Capacity, access, and the multimodal picture
+
+Beyond speed and sight distance, Chapter 2 also introduces the traffic-engineering concepts that decide *how many lanes* a facility needs before Chapter 4's cross-section decisions even begin: **level of service** (a letter grade, A through F, describing how congested a facility feels to its users) and **design hourly volume** (a representative traffic count used for capacity design, deliberately not the single busiest hour of the year, since designing for an extreme outlier would waste capacity almost every other hour).
+
+The chapter also lays out **access management** — the practice of controlling how many driveways, intersections, and median openings a road has — as a safety tool in its own right: every additional access point is another location where two traffic streams can conflict, independent of any geometric design decision. Rounding out the chapter are dedicated sections on **pedestrians**, **bicyclists**, and **safety**, reflecting the same multimodal, performance-based philosophy introduced in Chapter 1.
+
+## What's next
+
+[Chapter 3](ch03-elements-of-design.qmd) turns the constants introduced here — design speed, reaction time, deceleration rate — into the closed-form equations that size every curve, hill crest, and sag in the road.

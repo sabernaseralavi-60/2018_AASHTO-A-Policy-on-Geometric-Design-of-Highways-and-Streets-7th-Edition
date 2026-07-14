@@ -1,0 +1,109 @@
+/* ============================================================
+   Green Book Companion — shared visual system across all chapters
+   ============================================================ */
+
+:root{
+  --gb-surface: #fcfcfb;
+  --gb-page: #f9f9f7;
+  --gb-ink: #0b0b0b;
+  --gb-ink-2: #52514e;
+  --gb-ink-muted: #898781;
+  --gb-grid: #e1e0d9;
+  --gb-border: rgba(11,11,11,0.10);
+  --gb-blue: #2a78d6;
+  --gb-blue-dark: #184f95;
+  --gb-aqua: #1baf7a;
+  --gb-yellow: #eda100;
+  --gb-green: #008300;
+  --gb-violet: #4a3aa7;
+  --gb-red: #e34948;
+  --gb-magenta: #e87ba4;
+  --gb-orange: #eb6834;
+  --gb-good: #0ca30c;
+  --gb-warning: #fab219;
+  --gb-serious: #ec835a;
+  --gb-critical: #d03b3b;
+}
+
+body.quarto-dark{
+  --gb-surface: #1a1a19;
+  --gb-page: #0d0d0d;
+  --gb-ink: #ffffff;
+  --gb-ink-2: #c3c2b7;
+  --gb-ink-muted: #898781;
+  --gb-grid: #2c2c2a;
+  --gb-border: rgba(255,255,255,0.10);
+  --gb-blue: #3987e5;
+  --gb-blue-dark: #9ec5f4;
+  --gb-aqua: #199e70;
+  --gb-yellow: #c98500;
+  --gb-green: #008300;
+  --gb-violet: #9085e9;
+  --gb-red: #e66767;
+  --gb-magenta: #d55181;
+  --gb-orange: #d95926;
+}
+
+/* Stat cards: the "big number" readout for every calculator */
+.stat-row{ display:flex; flex-wrap:wrap; gap:0.75rem; margin:1rem 0 1.25rem 0; }
+.stat-card{
+  flex:1 1 170px; background:var(--gb-surface); border:1px solid var(--gb-border);
+  border-radius:12px; padding:0.85rem 1.05rem; box-shadow:0 1px 2px rgba(0,0,0,0.04);
+}
+.stat-card-label{
+  font-size:0.74rem; color:var(--gb-ink-2); text-transform:uppercase;
+  letter-spacing:.05em; margin-bottom:.3rem; font-weight:600;
+}
+.stat-card-value{ font-size:1.65rem; font-weight:700; color:var(--gb-ink); line-height:1.15; }
+.stat-card-unit{ font-size:0.92rem; font-weight:400; color:var(--gb-ink-muted); margin-left:.2rem; }
+.stat-card-sub{ font-size:0.78rem; color:var(--gb-ink-muted); margin-top:.3rem; }
+.stat-card--highlight{ border-color:var(--gb-blue); background:color-mix(in srgb, var(--gb-blue) 7%, var(--gb-surface)); }
+.stat-card--highlight .stat-card-value{ color:var(--gb-blue-dark); }
+
+/* Alert / status boxes */
+.gb-alert{
+  border-left:4px solid var(--gb-critical); background:color-mix(in srgb, var(--gb-critical) 10%, var(--gb-surface));
+  padding:0.7rem 1rem; border-radius:6px; margin:0.85rem 0; font-size:0.95rem;
+}
+.gb-alert strong{ display:inline-block; margin-right:.3rem; }
+.gb-alert--warning{ border-left-color:var(--gb-warning); background:color-mix(in srgb, var(--gb-warning) 14%, var(--gb-surface)); }
+.gb-alert--good{ border-left-color:var(--gb-good); background:color-mix(in srgb, var(--gb-good) 10%, var(--gb-surface)); }
+
+/* Design vehicle / cross-section / diagram SVG frames */
+.gb-diagram-frame{
+  background:var(--gb-surface); border:1px solid var(--gb-border); border-radius:12px;
+  padding:0.75rem; margin:0.75rem 0 1.25rem 0; overflow-x:auto;
+}
+
+/* Collapsible data tables under charts */
+.gb-datatable summary{ cursor:pointer; font-size:0.85rem; color:var(--gb-ink-2); margin:0.35rem 0 0.6rem 0; }
+.gb-datatable table{ font-size:0.82rem; border-collapse:collapse; width:100%; }
+.gb-datatable th, .gb-datatable td{ padding:0.3rem 0.6rem; border-bottom:1px solid var(--gb-grid); text-align:right; }
+.gb-datatable th:first-child, .gb-datatable td:first-child{ text-align:left; }
+
+/* Quiz */
+.gb-quiz-feedback{ margin-top:.4rem; font-weight:600; }
+
+/* Quick-nav chips */
+.gb-nav-chip{
+  display:inline-block; margin:0.2rem 0.35rem 0.2rem 0; padding:0.3rem 0.7rem;
+  border-radius:999px; border:1px solid var(--gb-border); font-size:0.85rem;
+  text-decoration:none; background:var(--gb-surface);
+}
+
+.gb-formula-note{ font-size:0.85rem; color:var(--gb-ink-2); }
+
+/* Chapter "at a glance" cards on the landing page */
+.gb-chapter-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:1rem; margin:1.5rem 0; }
+.gb-chapter-card{
+  display:block; background:var(--gb-surface); border:1px solid var(--gb-border); border-radius:14px;
+  padding:1.1rem 1.25rem; text-decoration:none; color:inherit; transition:transform .12s ease, border-color .12s ease;
+}
+.gb-chapter-card:hover{ transform:translateY(-2px); border-color:var(--gb-blue); text-decoration:none; }
+.gb-chapter-num{ font-size:0.75rem; font-weight:700; color:var(--gb-blue-dark); text-transform:uppercase; letter-spacing:.06em; }
+.gb-chapter-title{ font-size:1.05rem; font-weight:700; margin:.25rem 0 .4rem 0; color:var(--gb-ink); }
+.gb-chapter-desc{ font-size:0.87rem; color:var(--gb-ink-2); line-height:1.4; }
+
+/* Observable Plot renders its SVG with an opaque white background by
+   default, which doesn't adapt when the page switches to dark mode. */
+.cell-output-display svg{ background:transparent !important; }

@@ -1,0 +1,90 @@
+---
+title: "Chapter 5 — Local Roads and Streets"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Local roads and streets are the quietest end of the functional-classification spectrum introduced in [Chapter 1](ch01-new-framework.qmd): every trip on the network *starts and ends* on one, even if most of the trip's distance is covered on a collector, arterial, or freeway. Because their job is direct land access rather than through movement, local facilities get the most design latitude in the entire book — and the biggest split in how they're designed depends on a single question: **rural or urban?**
+
+- **Local roads in rural areas** (§5.2) serve farms, small settlements, and low-density development. Minimum design speed is set primarily by **terrain and traffic volume**, not by any fixed rule — a winding two-lane road through mountainous terrain is allowed a much lower design speed than the same functional class on flat, open land, simply because the cost of forcing a higher-speed design through difficult terrain rarely pays for itself at these traffic levels.
+- **Local streets in urban areas** (§5.3) serve a fundamentally different job: they're as much about **land access, on-street parking, and pedestrian/bicyclist comfort** as they are about moving cars at all. Design speed is typically low by deliberate choice — narrow lanes, tight curb-return radii, and on-street parking all discourage the higher speeds that would make these streets uncomfortable for the residents who actually live on them.
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+If Chapters 2–4 are the toolbox, Chapters 5–8 are the four rooms of the house that toolbox gets used in. Local roads are the room with the least foot traffic and the most flexibility — the standards here bend more than anywhere else in the book, because the consequences of a tight curve or a narrow shoulder are smaller when volumes are this low.
+:::
+
+## Interactive: Minimum Design Speed for Rural Local Roads
+
+AASHTO ties the minimum recommended design speed for a rural local road to two things at once: the **terrain** it crosses and the **traffic volume** it needs to carry. Pick both below.
+
+```{ojs}
+//| echo: false
+lr_speedTable = ({
+  "Level": [[50, 30], [250, 30], [400, 40], [2000, 50], [Infinity, 50]],
+  "Rolling": [[50, 20], [250, 30], [400, 30], [2000, 40], [Infinity, 40]],
+  "Mountainous": [[50, 20], [250, 20], [400, 20], [2000, 30], [Infinity, 30]]
+})
+
+viewof lr_inputs = Inputs.form({
+  terrain: Inputs.radio(["Level", "Rolling", "Mountainous"], { value: "Rolling", label: "Terrain type" }),
+  volume: Inputs.range([10, 4000], { value: 300, step: 10, label: "Design traffic volume (veh/day)" })
+})
+```
+
+```{ojs}
+//| echo: false
+lr_lookup = {
+  const bins = lr_speedTable[lr_inputs.terrain];
+  for (const [upper, speed] of bins) {
+    if (lr_inputs.volume <= upper) return speed;
+  }
+  return bins[bins.length - 1][1];
+}
+```
+
+```{ojs}
+//| echo: false
+statCard("Minimum Recommended Design Speed", lr_lookup, "mph", { highlight: true, sub: `${lr_inputs.terrain} terrain, ${lr_inputs.volume.toLocaleString()} veh/day` })
+```
+
+```{ojs}
+//| echo: false
+lr_chartData = ["Level", "Rolling", "Mountainous"].flatMap(terrain =>
+  lr_speedTable[terrain].filter(([upper]) => upper !== Infinity).map(([upper, speed]) => ({ Terrain: terrain, Volume: upper, Speed: speed }))
+)
+Plot.plot({
+  width: 700,
+  height: 340,
+  marginLeft: 55,
+  x: { label: "Design Volume threshold (veh/day) →", type: "log" },
+  y: { label: "↑ Minimum Design Speed (mph)", grid: true, domain: [0, 60] },
+  color: { legend: true, label: "", domain: ["Level", "Rolling", "Mountainous"], range: [gbPalette.blue, gbPalette.orange, gbPalette.red] },
+  marks: [
+    Plot.line(lr_chartData, { x: "Volume", y: "Speed", stroke: "Terrain", strokeWidth: 2 }),
+    Plot.dot(lr_chartData, { x: "Volume", y: "Speed", stroke: "Terrain", r: 4 })
+  ]
+})
+```
+
+::: {.gb-formula-note}
+Reproduces Green Book Table 5-1 — "Minimum Design Speeds for Local Roads in Rural Areas." Rougher terrain and lower volumes both pull the recommended minimum speed down, since the cost of a higher-speed design climbs fast in difficult terrain while the safety and mobility benefit stays small at low traffic levels.
+:::
+
+## Rural local roads: the everyday two-lane road
+
+Most of the rural local-road network is exactly what you'd picture: an unstriped or minimally-striped two-lane road, often with gravel or narrow paved shoulders, connecting farms and small communities to the rest of the network. Beyond design speed, this section of the book covers grades (allowed to be noticeably steeper than on higher classes, since low speeds and low volumes make a steep grade far less consequential), cross slope, and alignment — all scaled down from the Chapter 3 and 4 methods to match the low-speed, low-volume reality of these roads.
+
+## Urban local streets: access first, speed last
+
+In the urban and urban-core contexts introduced in Chapter 1, a local street's job flips almost entirely: it exists to give households and businesses frontage access, not to move traffic efficiently. Three design themes dominate this half of the chapter:
+
+- **On-street parking** is treated as a legitimate, planned use of the cross section, not a leftover space — it also acts as a physical buffer between moving traffic and the sidewalk.
+- **Traffic calming** — tighter curb-return radii, narrower lanes, curb extensions — is explicitly endorsed as an appropriate design response on local streets, a marked departure from the "wider and straighter is always safer" instinct that governs higher-speed facilities.
+- **Pedestrian and bicyclist comfort** gets first priority in the urban-core context in particular, consistent with the multimodal framework introduced in Chapter 1: a local street in a dense downtown core is judged as much by how comfortable it is to walk or bike on as by how efficiently it moves cars.
+
+## What's next
+
+[Chapter 6](ch06-collector-roads.qmd) moves one step up the functional-classification ladder to collector roads and streets — the layer of the network that gathers trips off local streets and feeds them toward arterials.

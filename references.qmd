@@ -1,0 +1,74 @@
+---
+title: "References & Glossary"
+---
+
+## Glossary
+
+Design Speed
+: A selected speed used to determine the geometric design features of a roadway — a design input, not necessarily the posted speed limit.
+
+Design Vehicle
+: The largest vehicle expected to use a facility with considerable frequency; its turning radius and dimensions size curb returns, lane widths on curves, and turning roadways.
+
+Functional Classification
+: The traditional system describing a roadway's role in the network — freeway, arterial, collector, or local road/street.
+
+Context Classification
+: A 2018-edition system describing the environment a roadway passes through (rural, rural town, suburban, urban, urban core), used alongside functional classification to guide flexible design decisions.
+
+Superelevation (*e*)
+: The banking of a roadway on a horizontal curve, expressed as a percent cross slope, used to help counteract the outward (centrifugal) force on a turning vehicle.
+
+Side Friction Factor (*f*)
+: The portion of a vehicle's required centripetal force supplied by tire-pavement friction rather than by superelevation; capped in design at a comfortable, skid-safe value.
+
+Stopping Sight Distance (SSD)
+: The distance needed for a driver traveling at the design speed to perceive, react to, and brake to a stop before reaching a stationary object in the roadway.
+
+Decision Sight Distance
+: A longer sight distance, beyond SSD, provided at complex locations (gores, multi-phase intersections) where a driver may need to detect, decide, and maneuver rather than simply brake.
+
+Passing Sight Distance (PSD)
+: The sight distance needed on a two-lane highway for a driver to safely initiate and complete a passing maneuver without conflicting with oncoming traffic.
+
+Intersection Sight Distance (ISD)
+: The sight distance needed along the major road, as seen from a stopped minor-road approach, for a driver to safely enter or cross the major road.
+
+K-Value
+: The rate of vertical curvature — the length of vertical curve, in feet, provided per percent of algebraic grade difference; $L = K \times A$.
+
+Access Management
+: The practice of controlling the number, spacing, and design of driveways, intersections, and median openings along a roadway to balance mobility and access.
+
+Channelization
+: The use of painted markings or raised islands to separate and direct conflicting traffic movements at an intersection.
+
+Grade Separation
+: A crossing of two roadways (or a roadway and a railway) at different elevations, eliminating at-grade conflict entirely.
+
+Interchange
+: A system of ramps connecting two grade-separated roadways, allowing traffic to move between them.
+
+Weaving
+: The crossing of traffic streams moving in the same general direction, typically occurring between closely-spaced freeway ramps.
+
+Level of Service (LOS)
+: A letter grade (A through F) describing the quality of traffic flow experienced by users of a facility, from free-flow (A) to severely congested (F).
+
+Degree of Curve
+: An alternate way to express curve sharpness — the central angle subtended by a 100-ft chord (or arc, depending on definition) along a horizontal curve.
+
+## Further Reading
+
+- AASHTO. *A Policy on Geometric Design of Highways and Streets*, 7th Edition, 2018 (the "Green Book").
+- NCHRP Report 400: *Determination of Stopping Sight Distances*, Transportation Research Board.
+- NCHRP Report 605: *Passing Sight Distance Criteria*, Transportation Research Board.
+- Glennon, J. C. *New and Improved Model of Passing Sight Distance on Two-Lane Highways.*
+- Hassan, Y., S. M. Easa, and A. O. Abd El Halim. *Passing Sight Distance on Two-Lane Highways.*
+- TRB *Highway Capacity Manual* — referenced throughout the Green Book for traffic operations analysis across all modes.
+- AASHTO *Highway Safety Manual* — referenced throughout the Green Book for crash frequency and severity estimation.
+
+::: {.callout-caution appearance="simple"}
+## Disclaimer
+This site is an independent educational resource created for learning purposes. It is not published, endorsed, or reviewed by AASHTO, and is not affiliated with AASHTO in any way. All equations, design values, and terminology are presented in good faith and cross-checked against the cited edition, but errors are possible — always verify against the official Green Book before using any value for real design work. Nothing on this site constitutes engineering advice. Every chapter summary on this site was written independently, in the author's own words and structure, and does not reproduce the source text.
+:::

@@ -1,0 +1,442 @@
+---
+title: "Chapter 3 — Elements of Design"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+If Chapter 2 casts the characters, Chapter 3 writes the physics engine. It is the longest and most mathematically dense chapter in the Green Book, and it covers three big topics in sequence: **how far ahead you must be able to see** (sight distance), **how sharply you may turn** (horizontal alignment), and **how steeply you may climb, dip, or crest** (vertical alignment). Nearly every closed-form equation most engineers associate with the Green Book — stopping sight distance, minimum curve radius, superelevation, K-values for vertical curves — lives in this one chapter.
+
+The unifying idea behind the horizontal-alignment equations is the **side friction / superelevation trade-off**: a vehicle rounding a curve needs a certain amount of inward (centripetal) force, and that force comes from two sources working together — the road's **banking** (superelevation, *e*) and the **tires' grip** (side friction, *f*). AASHTO caps both at comfortable, safe values and solves for the sharpest curve (smallest radius) that still keeps the required force within those limits.
+
+::: {.callout-important appearance="simple"}
+## What actually changed in the 7th edition here
+The core equations below are decades old and essentially unchanged — physics doesn't get a new edition. What the 7th edition changed is *which combinations of e, f, and design speed agencies are encouraged to use*, formalizing **five standard maximum superelevation rates (4%, 6%, 8%, 10%, and 12%)** so designers can match the roadway's context (an urban street with frequent stops warrants a lower *e_max* than a rural freeway).
+:::
+
+## Key Equations {#key-equations}
+
+### Stopping Sight Distance (SSD)
+
+Stopping sight distance is the sum of two physically distinct phases: the distance a car travels *while the driver is still reacting* (perception–reaction distance), plus the distance it travels *while the brakes are being applied* (braking distance).
+
+$$
+SSD = 1.47\,V\,t \;+\; \frac{V^{2}}{30\left(\dfrac{a}{32.2} \pm G\right)}
+$$
+
+| Symbol | Meaning | Typical / Design Value |
+|---|---|---|
+| $SSD$ | Stopping sight distance | feet (ft) |
+| $V$ | Design speed | mph |
+| $t$ | Brake reaction time | **2.5 s** (AASHTO design value — covers ~90th percentile of drivers) |
+| $a$ | Deceleration rate | **11.2 ft/s²** (comfortable braking most drivers can sustain without losing steering control) |
+| $G$ | Grade, rise/run | decimal (e.g., 0.03 for +3%); **positive on upgrades, negative on downgrades** |
+| $32.2$ | Gravitational acceleration | ft/s² |
+
+The $1.47$ converts mph to ft/s ($1\ \text{mph} = 1.467\ \text{ft/s}$); the $30$ comes from the standard kinematic constant used throughout the Green Book's English-unit equations. Note the sign on $G$: climbing a hill helps you stop (gravity works against your forward motion, so effective deceleration is *higher*), while descending *hurts* your stopping distance — which is exactly why the equation adds $G$ for upgrades and effectively subtracts it for downgrades.
+
+## Interactive Calculator: Stopping Sight Distance
+
+```{ojs}
+//| echo: false
+viewof ssd_inputs = Inputs.form({
+  V: Inputs.range([15, 80], { value: 55, step: 1, label: "Design Speed, V (mph)" }),
+  t: Inputs.range([1.0, 4.0], { value: 2.5, step: 0.1, label: "Brake Reaction Time, t (s)" }),
+  a: Inputs.range([8.0, 14.0], { value: 11.2, step: 0.1, label: "Deceleration Rate, a (ft/s²)" }),
+  G: Inputs.range([-9, 9], { value: 0, step: 1, label: "Grade, G (%)  [+ upgrade / − downgrade]" })
+})
+```
+
+```{ojs}
+//| echo: false
+ssd_reaction = 1.47 * ssd_inputs.V * ssd_inputs.t
+ssd_braking = (ssd_inputs.V ** 2) / (30 * (ssd_inputs.a / 32.2 + ssd_inputs.G / 100))
+ssd_total = ssd_reaction + ssd_braking
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Stopping Sight Distance", ssd_total.toFixed(0), "ft", { highlight: true, sub: "Rounded up for design, per AASHTO practice" }),
+  statCard("Perception–Reaction Distance", ssd_reaction.toFixed(1), "ft"),
+  statCard("Braking Distance", ssd_braking.toFixed(1), "ft")
+)
+```
+
+### Sensitivity: SSD vs. Design Speed, across grades
+
+```{ojs}
+//| echo: false
+ssd_gradeSet = [-9, -6, -3, 0, 3, 6, 9]
+ssd_speeds = d3.range(10, 81, 2)
+ssd_data = {
+  const rows = [];
+  for (const g of ssd_gradeSet) {
+    for (const v of ssd_speeds) {
+      const reaction = 1.47 * v * ssd_inputs.t;
+      const braking = (v ** 2) / (30 * (ssd_inputs.a / 32.2 + g / 100));
+      rows.push({ V: v, SSD: reaction + braking, Grade: (g > 0 ? "+" : "") + g + "%" });
+    }
+  }
+  return rows;
+}
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 420,
+  marginLeft: 60,
+  x: { label: "Design Speed, V (mph) →", domain: [10, 80] },
+  y: { label: "↑ Stopping Sight Distance (ft)", grid: true },
+  color: { legend: true, label: "Grade", domain: ssd_gradeSet.map(g => (g > 0 ? "+" : "") + g + "%"), range: gbCategorical },
+  marks: [
+    Plot.line(ssd_data, { x: "V", y: "SSD", stroke: "Grade", strokeWidth: 2 }),
+    Plot.ruleX([ssd_inputs.V], { stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "4,4" }),
+    Plot.dot([{ V: ssd_inputs.V, SSD: ssd_total }], { x: "V", y: "SSD", r: 6, fill: gbPalette.red, stroke: "white", strokeWidth: 1.5 }),
+    Plot.tip(ssd_data, Plot.pointerX({ x: "V", y: "SSD", stroke: "Grade" }))
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+dataTable(
+  ssd_gradeSet.map(g => ({ Grade: (g > 0 ? "+" : "") + g + "%", "SSD @ current V (ft)": (1.47 * ssd_inputs.V * ssd_inputs.t + (ssd_inputs.V ** 2) / (30 * (ssd_inputs.a / 32.2 + g / 100))).toFixed(1) })),
+  [{ key: "Grade", label: "Grade" }, { key: "SSD @ current V (ft)", label: "SSD @ current V (ft)" }]
+)
+```
+
+### Validation against AASHTO Table 3-1 (level roadway, t = 2.5 s, a = 11.2 ft/s²)
+
+This is the official Green Book table for stopping sight distance on level roadways — recomputed live, right here, from the exact same equation above. If you set the sliders to $t=2.5$ and $a=11.2$, every row below should land within a foot or two of the published "Design" column — a nice sanity check that the formula above really is the book's formula.
+
+```{ojs}
+//| echo: false
+ssd_table31 = [15,20,25,30,35,40,45,50,55,60,65,70,75,80,85].map(v => {
+  const reaction = 1.47 * v * 2.5;
+  const braking = (v ** 2) / (30 * (11.2 / 32.2));
+  return { V: v, Calculated: reaction + braking, Published: ({15:80,20:115,25:155,30:200,35:250,40:305,45:360,50:425,55:495,60:570,65:645,70:730,75:820,80:910,85:1010})[v] };
+})
+dataTable(
+  ssd_table31.map(r => ({ "Design Speed (mph)": r.V, "Calculated SSD (ft)": r.Calculated.toFixed(1), "AASHTO Table 3-1 Design Value (ft)": r.Published })),
+  [{ key: "Design Speed (mph)", label: "Design Speed (mph)" }, { key: "Calculated SSD (ft)", label: "Calculated SSD (ft)" }, { key: "AASHTO Table 3-1 Design Value (ft)", label: "AASHTO Table 3-1 (ft)" }]
+)
+```
+
+---
+
+## Key Equations: Minimum Radius of Horizontal Curvature
+
+$$
+R_{min} = \frac{V^{2}}{15\left(0.01\,e_{max} + f_{max}\right)}
+$$
+
+| Symbol | Meaning | Units |
+|---|---|---|
+| $R_{min}$ | Minimum radius of curvature | ft |
+| $V$ | Design speed | mph |
+| $e_{max}$ | Maximum superelevation rate (roadway banking) | % |
+| $f_{max}$ | Maximum side friction factor (comfortable tire grip used for design) | dimensionless |
+
+$f_{max}$ is **not** a free choice — AASHTO ties it to design speed through Figure 3-4, reflecting the simple fact that drivers tolerate less lateral acceleration as speed rises. The calculator below reproduces that curve exactly (values are the same ones behind Green Book Table 3-7), and lets you dial in any of the five standard maximum superelevation rates the 2018 edition recommends.
+
+## Interactive Calculator: Minimum Curve Radius
+
+```{ojs}
+//| echo: false
+// AASHTO Figure 3-4 / Table 3-7: side friction factor vs. design speed (independent of e_max)
+rad_fTable = [[10,0.38],[15,0.32],[20,0.27],[25,0.23],[30,0.20],[35,0.18],[40,0.16],[45,0.15],[50,0.14],[55,0.13],[60,0.12],[65,0.11],[70,0.10],[75,0.09],[80,0.08]]
+```
+
+```{ojs}
+//| echo: false
+viewof rad_inputs = Inputs.form({
+  V: Inputs.range([15, 80], { value: 50, step: 1, label: "Design Speed, V (mph)" }),
+  e: Inputs.radio([4, 6, 8, 10, 12], { value: 6, label: "Maximum Superelevation, e_max (%)" }),
+  f: Inputs.range([0.06, 0.40], { value: 0.14, step: 0.01, label: "Side Friction Factor, f (your choice)" })
+})
+```
+
+```{ojs}
+//| echo: false
+rad_fRecommended = gbInterp(rad_fTable, rad_inputs.V)
+rad_R = (rad_inputs.V ** 2) / (15 * (0.01 * rad_inputs.e + rad_inputs.f))
+rad_Rrecommended = (rad_inputs.V ** 2) / (15 * (0.01 * rad_inputs.e + rad_fRecommended))
+rad_degreeOfCurve = 5729.58 / rad_R
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Minimum Radius (your f )", rad_R.toFixed(0), "ft", { highlight: true }),
+  statCard("Minimum Radius (AASHTO f )", rad_Rrecommended.toFixed(0), "ft", { sub: `Using AASHTO's design f = ${rad_fRecommended.toFixed(2)} at ${rad_inputs.V} mph` }),
+  statCard("Degree of Curve", rad_degreeOfCurve.toFixed(1), "°", { sub: "Chord definition, 100-ft arc" })
+)
+```
+
+```{ojs}
+//| echo: false
+rad_inputs.f > rad_fRecommended
+  ? gbAlert("warning", "Above AASHTO's comfort threshold:", ` at ${rad_inputs.V} mph, AASHTO's design side friction factor is about ${rad_fRecommended.toFixed(2)} — your chosen value of ${rad_inputs.f.toFixed(2)} implies more lateral acceleration than most drivers find comfortable, and the resulting curve is sharper than the recommended minimum.`)
+  : gbAlert("good", "Within AASHTO's comfort range:", ` your chosen side friction factor (${rad_inputs.f.toFixed(2)}) is at or below AASHTO's design value (${rad_fRecommended.toFixed(2)}) for ${rad_inputs.V} mph.`)
+```
+
+### Visualizing the curve
+
+```{ojs}
+//| echo: false
+{
+  const R = Math.min(rad_R, 6000); // clamp for a sane drawing scale
+  const deflection = 40 * Math.PI / 180; // fixed 40° central angle for illustration
+  const n = 60;
+  const pts = d3.range(n + 1).map(i => {
+    const th = deflection * i / n;
+    return { x: R * Math.sin(th), y: R * (1 - Math.cos(th)) };
+  });
+  const xExtent = d3.extent(pts, d => d.x);
+  const yExtent = d3.extent(pts, d => d.y);
+  return Plot.plot({
+    width: 700,
+    height: 340,
+    marginLeft: 55,
+    x: { label: "Tangent direction (ft) →", domain: [xExtent[0] - 20, xExtent[1] + 20] },
+    y: { label: "↑ Offset (ft)", domain: [yExtent[0] - 20, yExtent[1] + 40] },
+    marks: [
+      Plot.line(pts, { x: "x", y: "y", stroke: gbPalette.blue, strokeWidth: 3 }),
+      Plot.dot([pts[0]], { x: "x", y: "y", r: 5, fill: gbPalette.aqua }),
+      Plot.dot([pts[pts.length - 1]], { x: "x", y: "y", r: 5, fill: gbPalette.red }),
+      Plot.text([pts[0]], { x: "x", y: "y", text: ["PC"], dy: -12, fontSize: 12 }),
+      Plot.text([pts[pts.length - 1]], { x: "x", y: "y", text: ["PT"], dy: -12, dx: 14, fontSize: 12 }),
+      Plot.text([{ x: (xExtent[0] + xExtent[1]) / 2, y: yExtent[1] + 30 }], { text: [`R ≈ ${rad_R.toFixed(0)} ft  (40° curve shown, illustrative)`], fontSize: 12, fill: "currentColor" })
+    ]
+  });
+}
+```
+
+### Sensitivity: Minimum Radius vs. Design Speed, across e_max
+
+```{ojs}
+//| echo: false
+rad_eSet = [4, 6, 8, 10, 12]
+rad_speeds = d3.range(15, 81, 2)
+rad_data = {
+  const rows = [];
+  for (const e of rad_eSet) {
+    for (const v of rad_speeds) {
+      const f = gbInterp(rad_fTable, v);
+      rows.push({ V: v, R: (v ** 2) / (15 * (0.01 * e + f)), e: "e_max = " + e + "%" });
+    }
+  }
+  return rows;
+}
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 420,
+  marginLeft: 65,
+  x: { label: "Design Speed, V (mph) →", domain: [15, 80] },
+  y: { label: "↑ Minimum Radius, R (ft)", grid: true, type: "log" },
+  color: { legend: true, label: "", domain: rad_eSet.map(e => "e_max = " + e + "%"), range: gbCategorical },
+  marks: [
+    Plot.line(rad_data, { x: "V", y: "R", stroke: "e", strokeWidth: 2 }),
+    Plot.ruleX([rad_inputs.V], { stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "4,4" }),
+    Plot.dot([{ V: rad_inputs.V, R: rad_Rrecommended }], { x: "V", y: "R", r: 6, fill: gbPalette.red, stroke: "white", strokeWidth: 1.5 }),
+    Plot.tip(rad_data, Plot.pointerX({ x: "V", y: "R", stroke: "e" }))
+  ]
+})
+```
+
+::: {.gb-formula-note}
+Radius is plotted on a log scale — at 80 mph, the minimum radius for $e_{max}=4\%$ is roughly **9×** the radius needed at 15 mph; the curve gets dramatically less forgiving as design speed rises.
+:::
+
+---
+
+## Key Equations: Passing Sight Distance (Two-Lane Highways)
+
+Passing sight distance answers a different question than SSD: not *"can I stop in time?"* but *"can I see far enough ahead to complete a pass before meeting oncoming traffic?"* The classical model — still the clearest way to *understand* the maneuver — breaks the pass into four phases:
+
+$$
+PSD = d_1 + d_2 + d_3 + d_4
+$$
+
+| Term | Meaning |
+|---|---|
+| $d_1$ | Distance traveled during initial maneuver (perception + acceleration into the opposing lane) |
+| $d_2$ | Distance traveled while occupying the opposing lane |
+| $d_3$ | Clearance distance between the passing vehicle and an oncoming vehicle at pass completion |
+| $d_4$ | Distance traveled by the oncoming vehicle during roughly 2/3 of the passing maneuver |
+
+$$
+d_1 = 1.47\,t_1\left(V - m + \frac{a\,t_1}{2}\right) \qquad d_2 = 1.47\,V\,t_2 \qquad d_4 = \frac{2}{3}d_2
+$$
+
+where $V$ = design speed (mph), $m$ = speed difference between passing and passed vehicles (mph), $t_1$, $t_2$ = maneuver times (s), and $a$ = acceleration rate (mph/s).
+
+::: {.callout-important appearance="simple"}
+## What the 7th edition actually uses for design
+The four-part kinematic model above is the *conceptual* picture, and it is still presented in the book to explain the physics of a pass. For actual **design values**, however, the 2018 edition points to an empirically-derived design table (Green Book Table 3-4) built from newer passing-maneuver research (the Hassan and Glennon models) rather than a single closed-form equation. The calculator below uses that official design table, interpolated between the tabulated 5-mph speed steps — so the number you get is the real Green Book value, not just a physics estimate.
+:::
+
+## Interactive Calculator: Passing Sight Distance
+
+```{ojs}
+//| echo: false
+// AASHTO Table 3-4: Passing Sight Distance for Design of Two-Lane Highways
+psd_table = [[20,400],[25,450],[30,500],[35,550],[40,600],[45,700],[50,800],[55,900],[60,1000],[65,1100],[70,1200],[75,1300],[80,1400]]
+
+viewof psd_inputs = Inputs.form({
+  V: Inputs.range([20, 80], { value: 55, step: 1, label: "Design Speed, V (mph)" })
+})
+```
+
+```{ojs}
+//| echo: false
+psd_value = gbInterp(psd_table, psd_inputs.V)
+psd_ssdSameSpeed = 1.47 * psd_inputs.V * 2.5 + (psd_inputs.V ** 2) / (30 * (11.2 / 32.2))
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Passing Sight Distance (design)", psd_value.toFixed(0), "ft", { highlight: true, sub: "AASHTO Table 3-4, interpolated" }),
+  statCard("For comparison: SSD at same speed", psd_ssdSameSpeed.toFixed(0), "ft"),
+  statCard("PSD is roughly", (psd_value / psd_ssdSameSpeed).toFixed(1) + "×", "SSD", { sub: "Passing always needs dramatically more sight distance" })
+)
+```
+
+### Sensitivity: PSD vs. SSD, side by side
+
+```{ojs}
+//| echo: false
+psd_speeds = d3.range(20, 81, 2)
+psd_compareData = psd_speeds.flatMap(v => {
+  const ssd = 1.47 * v * 2.5 + (v ** 2) / (30 * (11.2 / 32.2));
+  const psd = gbInterp(psd_table, v);
+  return [
+    { V: v, Distance: ssd, Type: "Stopping Sight Distance" },
+    { V: v, Distance: psd, Type: "Passing Sight Distance" }
+  ];
+})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 420,
+  marginLeft: 65,
+  x: { label: "Design Speed, V (mph) →", domain: [20, 80] },
+  y: { label: "↑ Sight Distance (ft)", grid: true },
+  color: { legend: true, label: "", domain: ["Stopping Sight Distance", "Passing Sight Distance"], range: [gbPalette.blue, gbPalette.orange] },
+  marks: [
+    Plot.line(psd_compareData, { x: "V", y: "Distance", stroke: "Type", strokeWidth: 2.5 }),
+    Plot.ruleX([psd_inputs.V], { stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "4,4" }),
+    Plot.tip(psd_compareData, Plot.pointerX({ x: "V", y: "Distance", stroke: "Type" }))
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+dataTable(
+  psd_table.map(([v, d]) => ({ "Design Speed (mph)": v, "Passing Sight Distance (ft)": d })),
+  [{ key: "Design Speed (mph)", label: "Design Speed (mph)" }, { key: "Passing Sight Distance (ft)", label: "PSD (ft) — Table 3-4" }]
+)
+```
+
+---
+
+## Bonus: Vertical Curves — the K-Value
+
+Horizontal curves aren't the only geometry drivers negotiate — every crest (hilltop) and sag (dip) in the road is a **parabolic vertical curve**, and each needs to be long enough that a driver can still see a stopping-sight-distance's worth of road ahead. AASHTO collapses the geometry into one elegant design constant, $K$: the length of curve, in feet, needed per percent of algebraic grade change.
+
+$$
+L_{min} = K \times A \qquad\qquad K_{crest} = \frac{S^2}{2158} \qquad\qquad K_{sag} = \frac{S^2}{400 + 3.5\,S}
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $L_{min}$ | Minimum length of vertical curve, ft |
+| $A$ | Algebraic difference in grades, % (e.g., a road going from $+2\%$ to $-3\%$ has $A=5$) |
+| $S$ | Governing sight distance (usually the stopping sight distance for the design speed), ft |
+| $K_{crest}$ | Rate of vertical curvature for crest curves (daylight/eye-height sight-line criterion) |
+| $K_{sag}$ | Rate of vertical curvature for sag curves (headlight beam criterion, valid at night) |
+
+Crest curves are governed by a driver's eye height blocking the view *over* the hill; sag curves are governed by how far a car's headlight beam reaches *into* the dip at night — a completely different physical constraint, which is why the two formulas look so different (and why, as the calculator below shows, sag curves usually need to be noticeably longer than crest curves at the same design speed).
+
+## Interactive Calculator: Vertical Curve K-Value
+
+```{ojs}
+//| echo: false
+viewof vc_inputs = Inputs.form({
+  V: Inputs.range([15, 80], { value: 55, step: 1, label: "Design Speed, V (mph)" }),
+  A: Inputs.range([0.5, 12], { value: 4, step: 0.5, label: "Algebraic Grade Difference, A (%)" })
+})
+```
+
+```{ojs}
+//| echo: false
+vc_S = 1.47 * vc_inputs.V * 2.5 + (vc_inputs.V ** 2) / (30 * (11.2 / 32.2))
+vc_Kcrest = (vc_S ** 2) / 2158
+vc_Ksag = (vc_S ** 2) / (400 + 3.5 * vc_S)
+vc_Lcrest = vc_Kcrest * vc_inputs.A
+vc_Lsag = vc_Ksag * vc_inputs.A
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Governing SSD, S", vc_S.toFixed(0), "ft", { sub: "Level-grade SSD at this design speed" }),
+  statCard("Crest K-value", vc_Kcrest.toFixed(0), "", { highlight: true }),
+  statCard("Sag K-value", vc_Ksag.toFixed(0), "", { highlight: true }),
+  statCard("Min. Crest Curve Length", vc_Lcrest.toFixed(0), "ft"),
+  statCard("Min. Sag Curve Length", vc_Lsag.toFixed(0), "ft")
+)
+```
+
+### Sensitivity: K-value vs. Design Speed — crest vs. sag
+
+```{ojs}
+//| echo: false
+vc_speeds = d3.range(15, 81, 2)
+vc_data = vc_speeds.flatMap(v => {
+  const s = 1.47 * v * 2.5 + (v ** 2) / (30 * (11.2 / 32.2));
+  return [
+    { V: v, K: (s ** 2) / 2158, Type: "Crest (daylight criterion)" },
+    { V: v, K: (s ** 2) / (400 + 3.5 * s), Type: "Sag (headlight criterion)" }
+  ];
+})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 420,
+  marginLeft: 55,
+  x: { label: "Design Speed, V (mph) →", domain: [15, 80] },
+  y: { label: "↑ Rate of Vertical Curvature, K", grid: true },
+  color: { legend: true, label: "", domain: ["Crest (daylight criterion)", "Sag (headlight criterion)"], range: [gbPalette.violet, gbPalette.magenta] },
+  marks: [
+    Plot.line(vc_data, { x: "V", y: "K", stroke: "Type", strokeWidth: 2.5 }),
+    Plot.ruleX([vc_inputs.V], { stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "4,4" }),
+    Plot.tip(vc_data, Plot.pointerX({ x: "V", y: "K", stroke: "Type" }))
+  ]
+})
+```
+
+::: {.callout-tip appearance="simple"}
+## Try it yourself
+At 60 mph, AASHTO's published crest K is 151 and its published sag K is 136 — but for most speeds *below* about 45 mph the sag K is actually the **larger**, more demanding value (look at the crossover in the chart). Why would a nighttime headlight constraint ever demand more curve length than a daytime sight-line constraint? (Hint: headlights point in a fixed 1° upward beam regardless of speed, while the eye/object sight-line geometry used for crest curves is comparatively more forgiving at low speeds.)
+:::
+
+## What's next
+
+[Chapter 4](ch04-cross-section.qmd) zooms out from this chapter's centerline geometry to the full width of the roadway — lanes, shoulders, medians, and the cross slopes that keep water off all of it.

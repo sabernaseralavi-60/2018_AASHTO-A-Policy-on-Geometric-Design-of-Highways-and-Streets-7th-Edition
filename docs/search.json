@@ -1,0 +1,762 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "The Green Book Companion",
+    "section": "",
+    "text": "0.1 Welcome\nPicture two engineers looking at the same empty field. One is planning a quiet residential street where kids will bike to school. The other is planning a rural highway where trucks will run at 65 mph in the rain. Same blank canvas — completely different rules. Somewhere, a single 900-plus-page book tells both engineers, with actual numbers, how sharp a curve can be, how far ahead a driver needs to see, and how wide a lane has to be before someone gets hurt. Engineers call it, affectionately, the Green Book.\nMost people never read it, because it’s dense, it’s expensive, and it assumes you already know what a “K-value” is. This site is an attempt to fix that: a chapter-by-chapter guide that follows the exact structure of the real book — same ten chapters, same order — but explained in plain language first, with the real design equations turned into sliders you can drag and watch update instantly.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The Green Book Companion</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "The Green Book Companion",
+    "section": "",
+    "text": "TipTwo ways to read this\n\n\n\n\nNew to highway design? Start at Chapter 1 and read straight through. Each chapter opens with a plain-language summary before any math shows up — skim those first, drag the sliders, and let the numbers build your intuition.\nAlready a practicing engineer? Jump straight to whichever chapter you need from the table below. Every formula is labeled with its home-book citation (e.g. “Green Book §3.2.2”), and the source code behind every calculator is one click away (“Show the calculation code”).",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The Green Book Companion</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#the-ten-chapters-at-a-glance",
+    "href": "index.html#the-ten-chapters-at-a-glance",
+    "title": "The Green Book Companion",
+    "section": "0.2 The ten chapters, at a glance",
+    "text": "0.2 The ten chapters, at a glance\n\nChapter 1New Framework for Geometric DesignThe 2018 edition’s big idea: context classification, multimodal design, and performance-based flexibility. Chapter 2Design Controls and CriteriaDesign speed, design vehicles, driver behavior — the human and vehicle constants every later formula depends on. Chapter 3Elements of DesignThe physics chapter: stopping and passing sight distance, curve radius, superelevation, vertical curves. Chapter 4Cross-Section ElementsLanes, shoulders, medians, cross slope — build your own roadway cross section and watch it resize live. Chapter 5Local Roads and StreetsThe quietest, lowest-speed end of the network — rural farm roads to residential cul-de-sacs. Chapter 6Collector Roads and StreetsThe system’s on-ramp: gathering trips from local streets and feeding them toward arterials. Chapter 7Arterial Roads and StreetsHigh-volume, access-managed corridors that balance mobility against everything along the curb. Chapter 8FreewaysFull access control, grade-separated crossings, and the highest design speeds in the book. Chapter 9IntersectionsWhere every other chapter’s decisions collide — sight triangles, turning radii, channelization. Chapter 10Grade Separations and InterchangesDiamonds, cloverleafs, and single-point urban interchanges — how freeways meet everything else.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The Green Book Companion</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-site-is-and-isnt",
+    "href": "index.html#what-this-site-is-and-isnt",
+    "title": "The Green Book Companion",
+    "section": "0.3 What this site is — and isn’t",
+    "text": "0.3 What this site is — and isn’t\nThis is an independent, fan-made study companion. It follows the chapter structure, terminology, and core design equations of AASHTO’s A Policy on Geometric Design of Highways and Streets, 2018 (7th Edition) — universally nicknamed the “Green Book” — but every explanation, analogy, and worked example on this site has been written from scratch, not copied from the source text. Numeric constants used in the calculators (the stopping-sight-distance table, the friction-factor curve, the passing-sight-distance table, and so on) were checked directly against the published book so the numbers are trustworthy, but the surrounding prose is original.\nThis site is not the official publication, is not affiliated with or endorsed by AASHTO, and must not be used for final engineering design or construction documents. For real projects, use the official Green Book and the judgment of a licensed professional engineer. Every calculator here runs entirely in your browser — nothing you enter is sent anywhere.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The Green Book Companion</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#how-this-project-is-built",
+    "href": "index.html#how-this-project-is-built",
+    "title": "The Green Book Companion",
+    "section": "0.4 How this project is built",
+    "text": "0.4 How this project is built\nEvery page on this site is a Quarto document with embedded Observable JS — the same reactive, in-browser JavaScript engine used by many modern data-journalism sites. There’s no build server and no backend: drag a slider, and the JavaScript sitting next to it recalculates instantly. Source for the whole site is public — see the repository link in the sidebar.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The Green Book Companion</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html",
+    "href": "ch01-new-framework.html",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "",
+    "text": "2.1 Chapter Summary\nEvery previous edition of the Green Book organized itself around a single question: what kind of road is this? A road was a freeway, an arterial, a collector, or a local road — and that one label, its functional classification, drove almost every design decision that followed. The 7th edition keeps that system but adds a second, independent question that had never been asked so explicitly before: what kind of place is this road in?\nThat second question is answered by a brand-new context classification system — five categories describing the built environment a road passes through, completely independent of the road’s traffic function:\nCross five context classes against four functional classes and you get a 20-cell matrix — nineteen of which describe roadway types that actually get built (a freeway running through a “rural town” context is the one practically nonexistent combination, since freeways are almost always routed around small-town cores, not through them). A rural collector and an urban-core collector share a functional label but should almost never share a cross section, a design speed, or a curb-return radius — and for the first time, the book says so explicitly, in Section 1.5.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html#chapter-summary",
+    "href": "ch01-new-framework.html#chapter-summary",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "",
+    "text": "Context Class\nWhat it feels like\n\n\n\n\nRural\nOpen countryside, farmland, low building density\n\n\nRural Town\nThe compact core of a small town along a rural route\n\n\nSuburban\nAuto-oriented development, larger setbacks, some pedestrian activity\n\n\nUrban\nHigher density, on-street parking, mixed-use frontage\n\n\nUrban Core\nDense downtown cores with heavy pedestrian and transit activity\n\n\n\n\n\n\n\n\n\n\nImportantThe one idea to remember from this whole chapter\n\n\n\nBefore 2018, “good design” mostly meant meeting the minimum numbers in the table. This edition’s headline change is a shift toward performance-based, context-sensitive design — the same numeric tools you’ll meet in later chapters, but pointed at the question “what does this road, in this place, actually need?” instead of “does this pass the checklist?”",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html#try-it-build-a-roadway-type",
+    "href": "ch01-new-framework.html#try-it-build-a-roadway-type",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "2.2 Try it: build a roadway type",
+    "text": "2.2 Try it: build a roadway type\nPick a functional class and a context class the way a designer would at the very start of a project, and see which later chapter of this guide covers that combination.\n\n\nShow the calculation code\ngbFunctional = [\n  { key: \"local\", label: \"Local Road or Street\", chapter: \"Chapter 5\", link: \"ch05-local-roads.qmd\" },\n  { key: \"collector\", label: \"Collector Road or Street\", chapter: \"Chapter 6\", link: \"ch06-collector-roads.qmd\" },\n  { key: \"arterial\", label: \"Arterial Road or Street\", chapter: \"Chapter 7\", link: \"ch07-arterial-roads.qmd\" },\n  { key: \"freeway\", label: \"Freeway\", chapter: \"Chapter 8\", link: \"ch08-freeways.qmd\" }\n]\ngbContexts = [\"Rural\", \"Rural Town\", \"Suburban\", \"Urban\", \"Urban Core\"]\n\nviewof gbFrameworkPick = Inputs.form({\n  func: Inputs.select(gbFunctional, { label: \"Functional class\", format: f =&gt; f.label, value: gbFunctional[2] }),\n  ctx: Inputs.select(gbContexts, { label: \"Context class\", value: \"Urban\" })\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\n{\n  const rare = gbFrameworkPick.func.key === \"freeway\" && gbFrameworkPick.ctx === \"Rural Town\";\n  return rare\n    ? gbAlert(\"warning\", \"Rare combination:\", \" a freeway rarely runs directly through a rural town core — AASHTO calls this cell out as the one combination that's uncommon in practice, since freeways are typically routed around small-town centers.\")\n    : html`&lt;div class=\"gb-alert gb-alert--good\"&gt;&lt;strong&gt;Covered in ${gbFrameworkPick.func.chapter}:&lt;/strong&gt; a ${gbFrameworkPick.func.label.toLowerCase()} in a ${gbFrameworkPick.ctx.toLowerCase()} context is a common, well-defined design case. See &lt;a href=\"${gbFrameworkPick.func.link}\"&gt;${gbFrameworkPick.func.chapter}&lt;/a&gt; for its specific design criteria.&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nThis mirrors Green Book Figure 1-1 — the “Framework for Roadway Design Based on Functional Classification and Roadway Context.” The book organizes Chapters 5 through 8 around functional class first, with context-specific guidance nested inside each.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html#why-flexible-design-needed-saying-out-loud",
+    "href": "ch01-new-framework.html#why-flexible-design-needed-saying-out-loud",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "2.3 Why “flexible design” needed saying out loud",
+    "text": "2.3 Why “flexible design” needed saying out loud\nFor decades, meeting a design table’s minimum values was treated as a reasonable proxy for good performance, mostly because nobody had the crash and operations data to prove otherwise. That’s no longer true: research summarized in the AASHTO Highway Safety Manual and the TRB Highway Capacity Manual now lets designers estimate, with real numbers, how a specific lane width or curve radius will actually affect crash frequency and traffic operations at a specific site. Once you can measure the effect of a design choice directly, blindly maximizing every dimension stops making sense — a 12-ft lane on a slow urban street with heavy pedestrian activity isn’t automatically “safer” than an 10-ft lane; it just encourages faster traffic and lengthens every crosswalk.\nThat’s the substance behind the phrase performance-based design: instead of treating the design tables as pass/fail criteria, use them as a starting range, then adjust based on the specific project’s crash history, multimodal needs, cost constraints, and context. The 7th edition formalizes this by naming three distinct project types, each with a different amount of design latitude:\n\nNew construction — a blank right-of-way, so full design flexibility applies with the fewest constraints.\nReconstruction — an existing corridor being substantially rebuilt; more constraints (existing right-of-way, utilities, structures) but still significant freedom.\nProjects on existing roads — resurfacing, restoration, or minor widening; the least design freedom, and the point where “the sight distance here is technically below the table minimum, but improving it isn’t worth the cost or impact” becomes a legitimate, documented engineering judgment rather than a violation.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html#multimodal-considerations",
+    "href": "ch01-new-framework.html#multimodal-considerations",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "2.4 Multimodal considerations",
+    "text": "2.4 Multimodal considerations\nThe other structural change in this edition is treating every travel mode as a first-class design input from the start, rather than retrofitting bicycle and pedestrian accommodations onto a design built for cars. Section 1.6 asks designers to explicitly weigh automobile, truck, transit, bicycle, and pedestrian needs together for every project — which is precisely why a “Complete Streets” mindset now shows up throughout Chapters 4 through 9 rather than being confined to a single specialized chapter.\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nOld approach: “Highways get wide lanes and gentle curves. Follow the table.” New approach: “What is this street actually for, who else uses it, and what’s the smallest, safest design that does the job here?”",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch01-new-framework.html#whats-next",
+    "href": "ch01-new-framework.html#whats-next",
+    "title": "2  Chapter 1 — New Framework for Geometric Design",
+    "section": "2.5 What’s next",
+    "text": "2.5 What’s next\nChapter 2 introduces the specific design controls — design speed, design vehicle, driver performance — that every later formula in this guide takes as an input. Chapter 3 then supplies the actual physics: the equations for stopping distance, curve radius, and sight distance that turn “context” and “function” into real numbers on a drawing.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1 — New Framework for Geometric Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html",
+    "href": "ch02-design-controls.html",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "",
+    "text": "3.1 Chapter Summary\nThink of Chapter 2 as the cast of characters for every design decision that follows: who is driving, what they’re driving, and how fast they’re allowed to go. Every formula in Chapters 3, 4, and 9 of this guide takes at least one of these as an input.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#chapter-summary",
+    "href": "ch02-design-controls.html#chapter-summary",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "",
+    "text": "Design speed is a selected speed used to determine the geometric design features of the roadway. It should be a realistic reflection of how people will actually drive the finished road — heavily influenced by context class, terrain, and the roadway’s functional purpose — rather than an aspirational number nobody will obey. Designers are increasingly encouraged to check a road’s operating speed (the actual 85th-percentile speed drivers choose) against the design speed after construction, rather than assuming the two will automatically match.\nThe design vehicle is the largest vehicle expected to use a facility with some regularity. Its length, width, and — critically — its minimum turning radius directly size intersection curb returns, turning-roadway widths, and lane widths on curves. A residential cul-de-sac is designed around a single-unit fire truck; a highway interchange ramp is designed around a WB-67 tractor-semitrailer.\nDriver performance sets the human constants baked into every sight-distance formula in Chapter 3: how long it takes an alert driver to perceive a hazard and react (2.5 seconds is the design value), and how hard most drivers are willing to brake on wet pavement (about a third of a “g,” or 11.2 ft/s²).\nSight distance is introduced here as a design control with four flavors — stopping, decision, passing, and intersection sight distance — each answering “how far ahead must a driver be able to see?” for a different task. This chapter explains why each one exists; Chapter 3 supplies the closed-form equations, and Chapter 9 covers the intersection case.\nTraffic characteristics and capacity (level of service, design hourly volume) determine how many lanes a facility needs, which interacts directly with the cross-section decisions in Chapter 4.\nAccess management, pedestrians, bicyclists, and safety round out the chapter — reflecting the multimodal emphasis introduced as a structural principle in Chapter 1.\n\n\n\n\n\n\n\nTipTry it yourself\n\n\n\nA rural two-lane highway is being resurfaced and widened. Trucks rarely use it except for the occasional farm delivery. Which design vehicle would you pick below — a WB-67 interstate semitrailer, or something smaller? What happens to the curb-return radius at the one intersection on the route if you over-design for the WB-67 anyway? (Hint: bigger design vehicle → bigger minimum turning radius → wider, faster-feeling intersection, even where it isn’t needed.)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#interactive-design-vehicle-explorer",
+    "href": "ch02-design-controls.html#interactive-design-vehicle-explorer",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.2 Interactive: Design Vehicle Explorer",
+    "text": "3.2 Interactive: Design Vehicle Explorer\nEvery intersection radius, turning-roadway width, and many lane widths trace back to one decision: which vehicle has to be able to turn here without running over the curb? Pick a design vehicle below to see its real AASHTO dimensions (Table 2-4a) and a rough top-down footprint sketch.\n\n\nShow the calculation code\ngbVehicles = ([\n  { key: \"P\",         name: \"Passenger Car (P)\",                     length: 19.0, width: 7.0,  wheelbase: 11.0, radius: 24.0,  desc: \"The baseline design vehicle for local streets and low-volume roads.\" },\n  { key: \"SU-30\",      name: \"Single-Unit Truck (SU-30)\",             length: 30.0, width: 8.0,  wheelbase: 20.0, radius: 42.0,  desc: \"Delivery trucks, single-unit dump trucks — common on collectors and urban streets.\" },\n  { key: \"BUS-40\",     name: \"Intercity Bus / Motor Coach (BUS-40)\",  length: 40.5, width: 8.5,  wheelbase: 25.3, radius: 42.8,  desc: \"Motor coaches on arterials and highways serving intercity routes.\" },\n  { key: \"CITY-BUS\",   name: \"City Transit Bus (CITY-BUS)\",           length: 40.0, width: 8.5,  wheelbase: 25.0, radius: 42.0,  desc: \"Fixed-route transit — governs bus-bay and urban intersection geometry.\" },\n  { key: \"S-BUS36\",    name: \"Conventional School Bus (S-BUS 36)\",    length: 35.8, width: 8.0,  wheelbase: 21.3, radius: 38.9,  desc: \"Sizes turning movements at schools and residential collector intersections.\" },\n  { key: \"WB-40\",      name: \"Intermediate Semitrailer (WB-40)\",      length: 45.5, width: 8.0,  wheelbase: 38.0, radius: 40.0,  desc: \"Shorter tractor-trailer combination used on urban and suburban streets.\" },\n  { key: \"WB-62\",      name: \"Interstate Semitrailer (WB-62)\",        length: 69.0, width: 8.5,  wheelbase: 60.5, radius: 45.0,  desc: \"The standard interstate tractor-semitrailer (STAA design vehicle).\" },\n  { key: \"WB-67\",      name: \"Interstate Semitrailer (WB-67)\",        length: 73.5, width: 8.5,  wheelbase: 65.0, radius: 45.0,  desc: \"The larger STAA semitrailer — AASHTO's recommended minimum for most freeway ramps.\" },\n  { key: \"MH\",         name: \"Motor Home (MH)\",                       length: 30.0, width: 8.0,  wheelbase: 20.0, radius: 40.0,  desc: \"Recreational vehicles on rural and scenic routes.\" }\n])\n\nviewof gbVehicleChoice = Inputs.select(gbVehicles, {\n  label: \"Design vehicle\",\n  format: v =&gt; v.name,\n  value: gbVehicles[6]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Overall Length\", gbVehicleChoice.length.toFixed(1), \"ft\", { highlight: true }),\n  statCard(\"Overall Width\", gbVehicleChoice.width.toFixed(1), \"ft\"),\n  statCard(\"Wheelbase\", gbVehicleChoice.wheelbase.toFixed(1), \"ft\"),\n  statCard(\"Min. Design Turning Radius\", gbVehicleChoice.radius.toFixed(1), \"ft\", { sub: \"≈ centerline radius; consult Table 2-5 for exact figures\" })\n)\n\n\n\n\n\n\n\n\n\nShow the calculation code\n{\n  const L = gbVehicleChoice.length, W = gbVehicleChoice.width;\n  const pad = 12;\n  const scale = 380 / (L + 2 * pad);\n  const svgW = (L + 2 * pad) * scale;\n  const svgH = Math.max(120, (W + 2 * pad + 30) * scale);\n  const bodyX = pad * scale, bodyY = (svgH / scale - W) / 2 * scale;\n  const bodyW = L * scale, bodyH = W * scale;\n  return html`&lt;div class=\"gb-diagram-frame\"&gt;\n    &lt;svg width=\"${svgW}\" height=\"${svgH}\" viewBox=\"0 0 ${svgW} ${svgH}\"&gt;\n      &lt;rect x=\"${bodyX}\" y=\"${bodyY}\" width=\"${bodyW}\" height=\"${bodyH}\" rx=\"${6 * scale / 20}\"\n            fill=\"${gbPalette.blue}\" fill-opacity=\"0.18\" stroke=\"${gbPalette.blue}\" stroke-width=\"2\"&gt;&lt;/rect&gt;\n      &lt;line x1=\"${bodyX}\" y1=\"${bodyY + bodyH/2}\" x2=\"${bodyX + bodyW}\" y2=\"${bodyY + bodyH/2}\"\n            stroke=\"${gbPalette.blue}\" stroke-width=\"1\" stroke-dasharray=\"6,4\" opacity=\"0.6\"&gt;&lt;/line&gt;\n      &lt;text x=\"${svgW/2}\" y=\"${svgH - 6}\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" opacity=\"0.7\"&gt;\n        ${L.toFixed(1)} ft long × ${W.toFixed(1)} ft wide (drawn to scale)\n      &lt;/text&gt;\n    &lt;/svg&gt;\n    &lt;div style=\"font-size:0.85rem;color:var(--gb-ink-2);margin-top:0.35rem;\"&gt;${gbVehicleChoice.desc}&lt;/div&gt;\n  &lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nDimensions are drawn from AASHTO Table 2-4a (U.S. Customary Units). Minimum design turning radii are commonly-cited representative values for illustration — for final design, use the exact figures and offtracking templates in Green Book Table 2-5 and Section 2.8.2.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#design-speed-picking-a-number-that-matches-reality",
+    "href": "ch02-design-controls.html#design-speed-picking-a-number-that-matches-reality",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.3 Design speed: picking a number that matches reality",
+    "text": "3.3 Design speed: picking a number that matches reality\nA design speed that’s too high for its context produces a road that feels safe to drive fast on regardless of what the posted limit says — wide lanes, gentle curves, and generous sight lines all subconsciously invite higher speeds. A design speed that’s too low for the traffic it actually attracts produces the opposite problem: drivers who exceed the geometry’s design assumptions on every curve. Matching design speed to context is, in a real sense, the single highest-leverage decision in the whole book, because it is the one number every later chapter’s formulas take as their primary input.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#driver-performance-the-human-constants",
+    "href": "ch02-design-controls.html#driver-performance-the-human-constants",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.4 Driver performance: the human constants",
+    "text": "3.4 Driver performance: the human constants\nTwo numbers recur throughout this guide’s calculators, and both come from driver-performance research summarized in this chapter:\n\n2.5-second brake reaction time — the interval AASHTO uses between a driver first perceiving a hazard and actually pressing the brake pedal. It’s deliberately conservative: most alert drivers react in under a second, but this value is chosen to cover roughly the 90th percentile of drivers under normal (non-emergency-alerted) conditions.\n11.2 ft/s² comfortable deceleration rate — roughly a third of gravitational acceleration. It’s the braking rate about 90 percent of drivers can sustain on a wet surface without losing steering control, not the maximum a car’s brakes can physically produce.\n\nYou’ll see both constants again as adjustable sliders in the Stopping Sight Distance calculator in Chapter 3.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#sight-distance-a-preview-of-chapter-3",
+    "href": "ch02-design-controls.html#sight-distance-a-preview-of-chapter-3",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.5 Sight distance: a preview of Chapter 3",
+    "text": "3.5 Sight distance: a preview of Chapter 3\n\n\n\n\n\n\n\n\nType\nThe question it answers\nWhere the formula lives\n\n\n\n\nStopping (SSD)\nCan a driver see far enough ahead to stop before hitting something in the road?\nCh. 3, §3.2.2\n\n\nDecision\nIn a complex situation (a gore, a multi-lane intersection), how much extra distance does a driver need to detect, decide, and maneuver rather than just brake?\nCh. 3, §3.2.3\n\n\nPassing (PSD)\nOn a two-lane road, can a driver see far enough to safely pass a slower vehicle?\nCh. 3, §3.2.4\n\n\nIntersection (ISD)\nCan a driver stopped at a minor-road approach see enough of the major road to enter or cross safely?\nCh. 9, §9.5",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#capacity-access-and-the-multimodal-picture",
+    "href": "ch02-design-controls.html#capacity-access-and-the-multimodal-picture",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.6 Capacity, access, and the multimodal picture",
+    "text": "3.6 Capacity, access, and the multimodal picture\nBeyond speed and sight distance, Chapter 2 also introduces the traffic-engineering concepts that decide how many lanes a facility needs before Chapter 4’s cross-section decisions even begin: level of service (a letter grade, A through F, describing how congested a facility feels to its users) and design hourly volume (a representative traffic count used for capacity design, deliberately not the single busiest hour of the year, since designing for an extreme outlier would waste capacity almost every other hour).\nThe chapter also lays out access management — the practice of controlling how many driveways, intersections, and median openings a road has — as a safety tool in its own right: every additional access point is another location where two traffic streams can conflict, independent of any geometric design decision. Rounding out the chapter are dedicated sections on pedestrians, bicyclists, and safety, reflecting the same multimodal, performance-based philosophy introduced in Chapter 1.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch02-design-controls.html#whats-next",
+    "href": "ch02-design-controls.html#whats-next",
+    "title": "3  Chapter 2 — Design Controls and Criteria",
+    "section": "3.7 What’s next",
+    "text": "3.7 What’s next\nChapter 3 turns the constants introduced here — design speed, reaction time, deceleration rate — into the closed-form equations that size every curve, hill crest, and sag in the road.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 2 — Design Controls and Criteria</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html",
+    "href": "ch03-elements-of-design.html",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "",
+    "text": "4.1 Chapter Summary\nIf Chapter 2 casts the characters, Chapter 3 writes the physics engine. It is the longest and most mathematically dense chapter in the Green Book, and it covers three big topics in sequence: how far ahead you must be able to see (sight distance), how sharply you may turn (horizontal alignment), and how steeply you may climb, dip, or crest (vertical alignment). Nearly every closed-form equation most engineers associate with the Green Book — stopping sight distance, minimum curve radius, superelevation, K-values for vertical curves — lives in this one chapter.\nThe unifying idea behind the horizontal-alignment equations is the side friction / superelevation trade-off: a vehicle rounding a curve needs a certain amount of inward (centripetal) force, and that force comes from two sources working together — the road’s banking (superelevation, e) and the tires’ grip (side friction, f). AASHTO caps both at comfortable, safe values and solves for the sharpest curve (smallest radius) that still keeps the required force within those limits.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#chapter-summary",
+    "href": "ch03-elements-of-design.html#chapter-summary",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "",
+    "text": "ImportantWhat actually changed in the 7th edition here\n\n\n\nThe core equations below are decades old and essentially unchanged — physics doesn’t get a new edition. What the 7th edition changed is which combinations of e, f, and design speed agencies are encouraged to use, formalizing five standard maximum superelevation rates (4%, 6%, 8%, 10%, and 12%) so designers can match the roadway’s context (an urban street with frequent stops warrants a lower e_max than a rural freeway).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#key-equations",
+    "href": "ch03-elements-of-design.html#key-equations",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.2 Key Equations",
+    "text": "4.2 Key Equations\n\nStopping Sight Distance (SSD)\nStopping sight distance is the sum of two physically distinct phases: the distance a car travels while the driver is still reacting (perception–reaction distance), plus the distance it travels while the brakes are being applied (braking distance).\n\\[\nSSD = 1.47\\,V\\,t \\;+\\; \\frac{V^{2}}{30\\left(\\dfrac{a}{32.2} \\pm G\\right)}\n\\]\n\n\n\n\n\n\n\n\nSymbol\nMeaning\nTypical / Design Value\n\n\n\n\n\\(SSD\\)\nStopping sight distance\nfeet (ft)\n\n\n\\(V\\)\nDesign speed\nmph\n\n\n\\(t\\)\nBrake reaction time\n2.5 s (AASHTO design value — covers ~90th percentile of drivers)\n\n\n\\(a\\)\nDeceleration rate\n11.2 ft/s² (comfortable braking most drivers can sustain without losing steering control)\n\n\n\\(G\\)\nGrade, rise/run\ndecimal (e.g., 0.03 for +3%); positive on upgrades, negative on downgrades\n\n\n\\(32.2\\)\nGravitational acceleration\nft/s²\n\n\n\nThe \\(1.47\\) converts mph to ft/s (\\(1\\ \\text{mph} = 1.467\\ \\text{ft/s}\\)); the \\(30\\) comes from the standard kinematic constant used throughout the Green Book’s English-unit equations. Note the sign on \\(G\\): climbing a hill helps you stop (gravity works against your forward motion, so effective deceleration is higher), while descending hurts your stopping distance — which is exactly why the equation adds \\(G\\) for upgrades and effectively subtracts it for downgrades.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#interactive-calculator-stopping-sight-distance",
+    "href": "ch03-elements-of-design.html#interactive-calculator-stopping-sight-distance",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.3 Interactive Calculator: Stopping Sight Distance",
+    "text": "4.3 Interactive Calculator: Stopping Sight Distance\n\n\nShow the calculation code\nviewof ssd_inputs = Inputs.form({\n  V: Inputs.range([15, 80], { value: 55, step: 1, label: \"Design Speed, V (mph)\" }),\n  t: Inputs.range([1.0, 4.0], { value: 2.5, step: 0.1, label: \"Brake Reaction Time, t (s)\" }),\n  a: Inputs.range([8.0, 14.0], { value: 11.2, step: 0.1, label: \"Deceleration Rate, a (ft/s²)\" }),\n  G: Inputs.range([-9, 9], { value: 0, step: 1, label: \"Grade, G (%)  [+ upgrade / − downgrade]\" })\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\nssd_reaction = 1.47 * ssd_inputs.V * ssd_inputs.t\nssd_braking = (ssd_inputs.V ** 2) / (30 * (ssd_inputs.a / 32.2 + ssd_inputs.G / 100))\nssd_total = ssd_reaction + ssd_braking\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Stopping Sight Distance\", ssd_total.toFixed(0), \"ft\", { highlight: true, sub: \"Rounded up for design, per AASHTO practice\" }),\n  statCard(\"Perception–Reaction Distance\", ssd_reaction.toFixed(1), \"ft\"),\n  statCard(\"Braking Distance\", ssd_braking.toFixed(1), \"ft\")\n)\n\n\n\n\n\n\n\n\nSensitivity: SSD vs. Design Speed, across grades\n\n\nShow the calculation code\nssd_gradeSet = [-9, -6, -3, 0, 3, 6, 9]\nssd_speeds = d3.range(10, 81, 2)\nssd_data = {\n  const rows = [];\n  for (const g of ssd_gradeSet) {\n    for (const v of ssd_speeds) {\n      const reaction = 1.47 * v * ssd_inputs.t;\n      const braking = (v ** 2) / (30 * (ssd_inputs.a / 32.2 + g / 100));\n      rows.push({ V: v, SSD: reaction + braking, Grade: (g &gt; 0 ? \"+\" : \"\") + g + \"%\" });\n    }\n  }\n  return rows;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 420,\n  marginLeft: 60,\n  x: { label: \"Design Speed, V (mph) →\", domain: [10, 80] },\n  y: { label: \"↑ Stopping Sight Distance (ft)\", grid: true },\n  color: { legend: true, label: \"Grade\", domain: ssd_gradeSet.map(g =&gt; (g &gt; 0 ? \"+\" : \"\") + g + \"%\"), range: gbCategorical },\n  marks: [\n    Plot.line(ssd_data, { x: \"V\", y: \"SSD\", stroke: \"Grade\", strokeWidth: 2 }),\n    Plot.ruleX([ssd_inputs.V], { stroke: \"currentColor\", strokeOpacity: 0.35, strokeDasharray: \"4,4\" }),\n    Plot.dot([{ V: ssd_inputs.V, SSD: ssd_total }], { x: \"V\", y: \"SSD\", r: 6, fill: gbPalette.red, stroke: \"white\", strokeWidth: 1.5 }),\n    Plot.tip(ssd_data, Plot.pointerX({ x: \"V\", y: \"SSD\", stroke: \"Grade\" }))\n  ]\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\ndataTable(\n  ssd_gradeSet.map(g =&gt; ({ Grade: (g &gt; 0 ? \"+\" : \"\") + g + \"%\", \"SSD @ current V (ft)\": (1.47 * ssd_inputs.V * ssd_inputs.t + (ssd_inputs.V ** 2) / (30 * (ssd_inputs.a / 32.2 + g / 100))).toFixed(1) })),\n  [{ key: \"Grade\", label: \"Grade\" }, { key: \"SSD @ current V (ft)\", label: \"SSD @ current V (ft)\" }]\n)\n\n\n\n\n\n\n\n\n\nValidation against AASHTO Table 3-1 (level roadway, t = 2.5 s, a = 11.2 ft/s²)\nThis is the official Green Book table for stopping sight distance on level roadways — recomputed live, right here, from the exact same equation above. If you set the sliders to \\(t=2.5\\) and \\(a=11.2\\), every row below should land within a foot or two of the published “Design” column — a nice sanity check that the formula above really is the book’s formula.\n\n\nShow the calculation code\nssd_table31 = [15,20,25,30,35,40,45,50,55,60,65,70,75,80,85].map(v =&gt; {\n  const reaction = 1.47 * v * 2.5;\n  const braking = (v ** 2) / (30 * (11.2 / 32.2));\n  return { V: v, Calculated: reaction + braking, Published: ({15:80,20:115,25:155,30:200,35:250,40:305,45:360,50:425,55:495,60:570,65:645,70:730,75:820,80:910,85:1010})[v] };\n})\ndataTable(\n  ssd_table31.map(r =&gt; ({ \"Design Speed (mph)\": r.V, \"Calculated SSD (ft)\": r.Calculated.toFixed(1), \"AASHTO Table 3-1 Design Value (ft)\": r.Published })),\n  [{ key: \"Design Speed (mph)\", label: \"Design Speed (mph)\" }, { key: \"Calculated SSD (ft)\", label: \"Calculated SSD (ft)\" }, { key: \"AASHTO Table 3-1 Design Value (ft)\", label: \"AASHTO Table 3-1 (ft)\" }]\n)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#key-equations-minimum-radius-of-horizontal-curvature",
+    "href": "ch03-elements-of-design.html#key-equations-minimum-radius-of-horizontal-curvature",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.4 Key Equations: Minimum Radius of Horizontal Curvature",
+    "text": "4.4 Key Equations: Minimum Radius of Horizontal Curvature\n\\[\nR_{min} = \\frac{V^{2}}{15\\left(0.01\\,e_{max} + f_{max}\\right)}\n\\]\n\n\n\n\n\n\n\n\nSymbol\nMeaning\nUnits\n\n\n\n\n\\(R_{min}\\)\nMinimum radius of curvature\nft\n\n\n\\(V\\)\nDesign speed\nmph\n\n\n\\(e_{max}\\)\nMaximum superelevation rate (roadway banking)\n%\n\n\n\\(f_{max}\\)\nMaximum side friction factor (comfortable tire grip used for design)\ndimensionless\n\n\n\n\\(f_{max}\\) is not a free choice — AASHTO ties it to design speed through Figure 3-4, reflecting the simple fact that drivers tolerate less lateral acceleration as speed rises. The calculator below reproduces that curve exactly (values are the same ones behind Green Book Table 3-7), and lets you dial in any of the five standard maximum superelevation rates the 2018 edition recommends.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#interactive-calculator-minimum-curve-radius",
+    "href": "ch03-elements-of-design.html#interactive-calculator-minimum-curve-radius",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.5 Interactive Calculator: Minimum Curve Radius",
+    "text": "4.5 Interactive Calculator: Minimum Curve Radius\n\n\nShow the calculation code\n// AASHTO Figure 3-4 / Table 3-7: side friction factor vs. design speed (independent of e_max)\nrad_fTable = [[10,0.38],[15,0.32],[20,0.27],[25,0.23],[30,0.20],[35,0.18],[40,0.16],[45,0.15],[50,0.14],[55,0.13],[60,0.12],[65,0.11],[70,0.10],[75,0.09],[80,0.08]]\n\n\n\n\n\n\n\n\n\nShow the calculation code\nviewof rad_inputs = Inputs.form({\n  V: Inputs.range([15, 80], { value: 50, step: 1, label: \"Design Speed, V (mph)\" }),\n  e: Inputs.radio([4, 6, 8, 10, 12], { value: 6, label: \"Maximum Superelevation, e_max (%)\" }),\n  f: Inputs.range([0.06, 0.40], { value: 0.14, step: 0.01, label: \"Side Friction Factor, f (your choice)\" })\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\nrad_fRecommended = gbInterp(rad_fTable, rad_inputs.V)\nrad_R = (rad_inputs.V ** 2) / (15 * (0.01 * rad_inputs.e + rad_inputs.f))\nrad_Rrecommended = (rad_inputs.V ** 2) / (15 * (0.01 * rad_inputs.e + rad_fRecommended))\nrad_degreeOfCurve = 5729.58 / rad_R\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Minimum Radius (your f )\", rad_R.toFixed(0), \"ft\", { highlight: true }),\n  statCard(\"Minimum Radius (AASHTO f )\", rad_Rrecommended.toFixed(0), \"ft\", { sub: `Using AASHTO's design f = ${rad_fRecommended.toFixed(2)} at ${rad_inputs.V} mph` }),\n  statCard(\"Degree of Curve\", rad_degreeOfCurve.toFixed(1), \"°\", { sub: \"Chord definition, 100-ft arc\" })\n)\n\n\n\n\n\n\n\n\n\nShow the calculation code\nrad_inputs.f &gt; rad_fRecommended\n  ? gbAlert(\"warning\", \"Above AASHTO's comfort threshold:\", ` at ${rad_inputs.V} mph, AASHTO's design side friction factor is about ${rad_fRecommended.toFixed(2)} — your chosen value of ${rad_inputs.f.toFixed(2)} implies more lateral acceleration than most drivers find comfortable, and the resulting curve is sharper than the recommended minimum.`)\n  : gbAlert(\"good\", \"Within AASHTO's comfort range:\", ` your chosen side friction factor (${rad_inputs.f.toFixed(2)}) is at or below AASHTO's design value (${rad_fRecommended.toFixed(2)}) for ${rad_inputs.V} mph.`)\n\n\n\n\n\n\n\n\nVisualizing the curve\n\n\nShow the calculation code\n{\n  const R = Math.min(rad_R, 6000); // clamp for a sane drawing scale\n  const deflection = 40 * Math.PI / 180; // fixed 40° central angle for illustration\n  const n = 60;\n  const pts = d3.range(n + 1).map(i =&gt; {\n    const th = deflection * i / n;\n    return { x: R * Math.sin(th), y: R * (1 - Math.cos(th)) };\n  });\n  const xExtent = d3.extent(pts, d =&gt; d.x);\n  const yExtent = d3.extent(pts, d =&gt; d.y);\n  return Plot.plot({\n    width: 700,\n    height: 340,\n    marginLeft: 55,\n    x: { label: \"Tangent direction (ft) →\", domain: [xExtent[0] - 20, xExtent[1] + 20] },\n    y: { label: \"↑ Offset (ft)\", domain: [yExtent[0] - 20, yExtent[1] + 40] },\n    marks: [\n      Plot.line(pts, { x: \"x\", y: \"y\", stroke: gbPalette.blue, strokeWidth: 3 }),\n      Plot.dot([pts[0]], { x: \"x\", y: \"y\", r: 5, fill: gbPalette.aqua }),\n      Plot.dot([pts[pts.length - 1]], { x: \"x\", y: \"y\", r: 5, fill: gbPalette.red }),\n      Plot.text([pts[0]], { x: \"x\", y: \"y\", text: [\"PC\"], dy: -12, fontSize: 12 }),\n      Plot.text([pts[pts.length - 1]], { x: \"x\", y: \"y\", text: [\"PT\"], dy: -12, dx: 14, fontSize: 12 }),\n      Plot.text([{ x: (xExtent[0] + xExtent[1]) / 2, y: yExtent[1] + 30 }], { text: [`R ≈ ${rad_R.toFixed(0)} ft  (40° curve shown, illustrative)`], fontSize: 12, fill: \"currentColor\" })\n    ]\n  });\n}\n\n\n\n\n\n\n\n\n\nSensitivity: Minimum Radius vs. Design Speed, across e_max\n\n\nShow the calculation code\nrad_eSet = [4, 6, 8, 10, 12]\nrad_speeds = d3.range(15, 81, 2)\nrad_data = {\n  const rows = [];\n  for (const e of rad_eSet) {\n    for (const v of rad_speeds) {\n      const f = gbInterp(rad_fTable, v);\n      rows.push({ V: v, R: (v ** 2) / (15 * (0.01 * e + f)), e: \"e_max = \" + e + \"%\" });\n    }\n  }\n  return rows;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 420,\n  marginLeft: 65,\n  x: { label: \"Design Speed, V (mph) →\", domain: [15, 80] },\n  y: { label: \"↑ Minimum Radius, R (ft)\", grid: true, type: \"log\" },\n  color: { legend: true, label: \"\", domain: rad_eSet.map(e =&gt; \"e_max = \" + e + \"%\"), range: gbCategorical },\n  marks: [\n    Plot.line(rad_data, { x: \"V\", y: \"R\", stroke: \"e\", strokeWidth: 2 }),\n    Plot.ruleX([rad_inputs.V], { stroke: \"currentColor\", strokeOpacity: 0.35, strokeDasharray: \"4,4\" }),\n    Plot.dot([{ V: rad_inputs.V, R: rad_Rrecommended }], { x: \"V\", y: \"R\", r: 6, fill: gbPalette.red, stroke: \"white\", strokeWidth: 1.5 }),\n    Plot.tip(rad_data, Plot.pointerX({ x: \"V\", y: \"R\", stroke: \"e\" }))\n  ]\n})\n\n\n\n\n\n\n\n\nRadius is plotted on a log scale — at 80 mph, the minimum radius for \\(e_{max}=4\\%\\) is roughly 9× the radius needed at 15 mph; the curve gets dramatically less forgiving as design speed rises.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#key-equations-passing-sight-distance-two-lane-highways",
+    "href": "ch03-elements-of-design.html#key-equations-passing-sight-distance-two-lane-highways",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.6 Key Equations: Passing Sight Distance (Two-Lane Highways)",
+    "text": "4.6 Key Equations: Passing Sight Distance (Two-Lane Highways)\nPassing sight distance answers a different question than SSD: not “can I stop in time?” but “can I see far enough ahead to complete a pass before meeting oncoming traffic?” The classical model — still the clearest way to understand the maneuver — breaks the pass into four phases:\n\\[\nPSD = d_1 + d_2 + d_3 + d_4\n\\]\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\n\\(d_1\\)\nDistance traveled during initial maneuver (perception + acceleration into the opposing lane)\n\n\n\\(d_2\\)\nDistance traveled while occupying the opposing lane\n\n\n\\(d_3\\)\nClearance distance between the passing vehicle and an oncoming vehicle at pass completion\n\n\n\\(d_4\\)\nDistance traveled by the oncoming vehicle during roughly 2/3 of the passing maneuver\n\n\n\n\\[\nd_1 = 1.47\\,t_1\\left(V - m + \\frac{a\\,t_1}{2}\\right) \\qquad d_2 = 1.47\\,V\\,t_2 \\qquad d_4 = \\frac{2}{3}d_2\n\\]\nwhere \\(V\\) = design speed (mph), \\(m\\) = speed difference between passing and passed vehicles (mph), \\(t_1\\), \\(t_2\\) = maneuver times (s), and \\(a\\) = acceleration rate (mph/s).\n\n\n\n\n\n\nImportantWhat the 7th edition actually uses for design\n\n\n\nThe four-part kinematic model above is the conceptual picture, and it is still presented in the book to explain the physics of a pass. For actual design values, however, the 2018 edition points to an empirically-derived design table (Green Book Table 3-4) built from newer passing-maneuver research (the Hassan and Glennon models) rather than a single closed-form equation. The calculator below uses that official design table, interpolated between the tabulated 5-mph speed steps — so the number you get is the real Green Book value, not just a physics estimate.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#interactive-calculator-passing-sight-distance",
+    "href": "ch03-elements-of-design.html#interactive-calculator-passing-sight-distance",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.7 Interactive Calculator: Passing Sight Distance",
+    "text": "4.7 Interactive Calculator: Passing Sight Distance\n\n\nShow the calculation code\npsd_table = [[20,400],[25,450],[30,500],[35,550],[40,600],[45,700],[50,800],[55,900],[60,1000],[65,1100],[70,1200],[75,1300],[80,1400]]\n\nviewof psd_inputs = Inputs.form({\n  V: Inputs.range([20, 80], { value: 55, step: 1, label: \"Design Speed, V (mph)\" })\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\npsd_value = gbInterp(psd_table, psd_inputs.V)\npsd_ssdSameSpeed = 1.47 * psd_inputs.V * 2.5 + (psd_inputs.V ** 2) / (30 * (11.2 / 32.2))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Passing Sight Distance (design)\", psd_value.toFixed(0), \"ft\", { highlight: true, sub: \"AASHTO Table 3-4, interpolated\" }),\n  statCard(\"For comparison: SSD at same speed\", psd_ssdSameSpeed.toFixed(0), \"ft\"),\n  statCard(\"PSD is roughly\", (psd_value / psd_ssdSameSpeed).toFixed(1) + \"×\", \"SSD\", { sub: \"Passing always needs dramatically more sight distance\" })\n)\n\n\n\n\n\n\n\n\nSensitivity: PSD vs. SSD, side by side\n\n\nShow the calculation code\npsd_speeds = d3.range(20, 81, 2)\npsd_compareData = psd_speeds.flatMap(v =&gt; {\n  const ssd = 1.47 * v * 2.5 + (v ** 2) / (30 * (11.2 / 32.2));\n  const psd = gbInterp(psd_table, v);\n  return [\n    { V: v, Distance: ssd, Type: \"Stopping Sight Distance\" },\n    { V: v, Distance: psd, Type: \"Passing Sight Distance\" }\n  ];\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 420,\n  marginLeft: 65,\n  x: { label: \"Design Speed, V (mph) →\", domain: [20, 80] },\n  y: { label: \"↑ Sight Distance (ft)\", grid: true },\n  color: { legend: true, label: \"\", domain: [\"Stopping Sight Distance\", \"Passing Sight Distance\"], range: [gbPalette.blue, gbPalette.orange] },\n  marks: [\n    Plot.line(psd_compareData, { x: \"V\", y: \"Distance\", stroke: \"Type\", strokeWidth: 2.5 }),\n    Plot.ruleX([psd_inputs.V], { stroke: \"currentColor\", strokeOpacity: 0.35, strokeDasharray: \"4,4\" }),\n    Plot.tip(psd_compareData, Plot.pointerX({ x: \"V\", y: \"Distance\", stroke: \"Type\" }))\n  ]\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\ndataTable(\n  psd_table.map(([v, d]) =&gt; ({ \"Design Speed (mph)\": v, \"Passing Sight Distance (ft)\": d })),\n  [{ key: \"Design Speed (mph)\", label: \"Design Speed (mph)\" }, { key: \"Passing Sight Distance (ft)\", label: \"PSD (ft) — Table 3-4\" }]\n)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#bonus-vertical-curves-the-k-value",
+    "href": "ch03-elements-of-design.html#bonus-vertical-curves-the-k-value",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.8 Bonus: Vertical Curves — the K-Value",
+    "text": "4.8 Bonus: Vertical Curves — the K-Value\nHorizontal curves aren’t the only geometry drivers negotiate — every crest (hilltop) and sag (dip) in the road is a parabolic vertical curve, and each needs to be long enough that a driver can still see a stopping-sight-distance’s worth of road ahead. AASHTO collapses the geometry into one elegant design constant, \\(K\\): the length of curve, in feet, needed per percent of algebraic grade change.\n\\[\nL_{min} = K \\times A \\qquad\\qquad K_{crest} = \\frac{S^2}{2158} \\qquad\\qquad K_{sag} = \\frac{S^2}{400 + 3.5\\,S}\n\\]\n\n\n\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n\\(L_{min}\\)\nMinimum length of vertical curve, ft\n\n\n\\(A\\)\nAlgebraic difference in grades, % (e.g., a road going from \\(+2\\%\\) to \\(-3\\%\\) has \\(A=5\\))\n\n\n\\(S\\)\nGoverning sight distance (usually the stopping sight distance for the design speed), ft\n\n\n\\(K_{crest}\\)\nRate of vertical curvature for crest curves (daylight/eye-height sight-line criterion)\n\n\n\\(K_{sag}\\)\nRate of vertical curvature for sag curves (headlight beam criterion, valid at night)\n\n\n\nCrest curves are governed by a driver’s eye height blocking the view over the hill; sag curves are governed by how far a car’s headlight beam reaches into the dip at night — a completely different physical constraint, which is why the two formulas look so different (and why, as the calculator below shows, sag curves usually need to be noticeably longer than crest curves at the same design speed).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#interactive-calculator-vertical-curve-k-value",
+    "href": "ch03-elements-of-design.html#interactive-calculator-vertical-curve-k-value",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.9 Interactive Calculator: Vertical Curve K-Value",
+    "text": "4.9 Interactive Calculator: Vertical Curve K-Value\n\n\nShow the calculation code\nviewof vc_inputs = Inputs.form({\n  V: Inputs.range([15, 80], { value: 55, step: 1, label: \"Design Speed, V (mph)\" }),\n  A: Inputs.range([0.5, 12], { value: 4, step: 0.5, label: \"Algebraic Grade Difference, A (%)\" })\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\nvc_S = 1.47 * vc_inputs.V * 2.5 + (vc_inputs.V ** 2) / (30 * (11.2 / 32.2))\nvc_Kcrest = (vc_S ** 2) / 2158\nvc_Ksag = (vc_S ** 2) / (400 + 3.5 * vc_S)\nvc_Lcrest = vc_Kcrest * vc_inputs.A\nvc_Lsag = vc_Ksag * vc_inputs.A\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Governing SSD, S\", vc_S.toFixed(0), \"ft\", { sub: \"Level-grade SSD at this design speed\" }),\n  statCard(\"Crest K-value\", vc_Kcrest.toFixed(0), \"\", { highlight: true }),\n  statCard(\"Sag K-value\", vc_Ksag.toFixed(0), \"\", { highlight: true }),\n  statCard(\"Min. Crest Curve Length\", vc_Lcrest.toFixed(0), \"ft\"),\n  statCard(\"Min. Sag Curve Length\", vc_Lsag.toFixed(0), \"ft\")\n)\n\n\n\n\n\n\n\n\nSensitivity: K-value vs. Design Speed — crest vs. sag\n\n\nShow the calculation code\nvc_speeds = d3.range(15, 81, 2)\nvc_data = vc_speeds.flatMap(v =&gt; {\n  const s = 1.47 * v * 2.5 + (v ** 2) / (30 * (11.2 / 32.2));\n  return [\n    { V: v, K: (s ** 2) / 2158, Type: \"Crest (daylight criterion)\" },\n    { V: v, K: (s ** 2) / (400 + 3.5 * s), Type: \"Sag (headlight criterion)\" }\n  ];\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 420,\n  marginLeft: 55,\n  x: { label: \"Design Speed, V (mph) →\", domain: [15, 80] },\n  y: { label: \"↑ Rate of Vertical Curvature, K\", grid: true },\n  color: { legend: true, label: \"\", domain: [\"Crest (daylight criterion)\", \"Sag (headlight criterion)\"], range: [gbPalette.violet, gbPalette.magenta] },\n  marks: [\n    Plot.line(vc_data, { x: \"V\", y: \"K\", stroke: \"Type\", strokeWidth: 2.5 }),\n    Plot.ruleX([vc_inputs.V], { stroke: \"currentColor\", strokeOpacity: 0.35, strokeDasharray: \"4,4\" }),\n    Plot.tip(vc_data, Plot.pointerX({ x: \"V\", y: \"K\", stroke: \"Type\" }))\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\nTipTry it yourself\n\n\n\nAt 60 mph, AASHTO’s published crest K is 151 and its published sag K is 136 — but for most speeds below about 45 mph the sag K is actually the larger, more demanding value (look at the crossover in the chart). Why would a nighttime headlight constraint ever demand more curve length than a daytime sight-line constraint? (Hint: headlights point in a fixed 1° upward beam regardless of speed, while the eye/object sight-line geometry used for crest curves is comparatively more forgiving at low speeds.)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch03-elements-of-design.html#whats-next",
+    "href": "ch03-elements-of-design.html#whats-next",
+    "title": "4  Chapter 3 — Elements of Design",
+    "section": "4.10 What’s next",
+    "text": "4.10 What’s next\nChapter 4 zooms out from this chapter’s centerline geometry to the full width of the roadway — lanes, shoulders, medians, and the cross slopes that keep water off all of it.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 3 — Elements of Design</span>"
+    ]
+  },
+  {
+    "objectID": "ch04-cross-section.html",
+    "href": "ch04-cross-section.html",
+    "title": "5  Chapter 4 — Cross-Section Elements",
+    "section": "",
+    "text": "5.1 Chapter Summary\nChapter 4 zooms out from the centerline geometry of Chapter 3 to the full width of the roadway — every element you’d see if you sliced straight across the road and looked at the cut face: travel lanes, shoulders, medians, curbs, sidewalks, and the cross slopes that drain water off all of it.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 4 — Cross-Section Elements</span>"
+    ]
+  },
+  {
+    "objectID": "ch04-cross-section.html#chapter-summary",
+    "href": "ch04-cross-section.html#chapter-summary",
+    "title": "5  Chapter 4 — Cross-Section Elements",
+    "section": "",
+    "text": "Travel lane width typically ranges from 9 to 12 ft, narrower on low-speed urban and local streets (where narrower lanes help calm traffic and shorten pedestrian crossings) and wider on higher-speed rural and freeway facilities (where the extra margin buys recovery room for a drifting vehicle).\nShoulders serve double duty — a refuge for disabled vehicles and a lateral buffer that measurably improves comfort and safety, with width scaled to traffic volume, speed, and truck percentage.\nCross slope exists purely to shed water: AASHTO recommends 1.5–2% for paved travel lanes (steeper in heavy-rainfall regions, up to 2.5% or, in multi-lane cases, 4%) and a noticeably steeper 2–6% for unpaved surfaces, since gravel and earth don’t drain nearly as efficiently as pavement.\nMedians separate opposing traffic on multi-lane facilities; their width interacts directly with the intersection sight-distance and left-turn calculations you’ll see in Chapter 9.\nThe 7th edition folds in explicit guidance for bicycle facilities and pedestrian accommodation as core cross-section elements — a direct expression of the multimodal, context-sensitive philosophy introduced in Chapter 1.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nChapter 3 decides where the road goes. Chapter 4 decides how wide it is once it gets there — and every foot of extra width is a foot of construction cost, stormwater to manage, and distance a pedestrian has to cross.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 4 — Cross-Section Elements</span>"
+    ]
+  },
+  {
+    "objectID": "ch04-cross-section.html#interactive-cross-section-builder",
+    "href": "ch04-cross-section.html#interactive-cross-section-builder",
+    "title": "5  Chapter 4 — Cross-Section Elements",
+    "section": "5.2 Interactive: Cross-Section Builder",
+    "text": "5.2 Interactive: Cross-Section Builder\nBuild a roadway cross section from the same building blocks a designer uses, and watch the total paved width update live.\n\n\nShow the calculation code\nviewof cs_inputs = Inputs.form({\n  lanesPerDir: Inputs.range([1, 4], { value: 2, step: 1, label: \"Travel Lanes per Direction\" }),\n  laneWidth: Inputs.range([9, 12], { value: 11, step: 0.5, label: \"Lane Width (ft)\" }),\n  shoulderWidth: Inputs.range([0, 12], { value: 6, step: 0.5, label: \"Shoulder Width, each side (ft)\" }),\n  medianWidth: Inputs.range([0, 60], { value: 16, step: 1, label: \"Median Width (ft) — 0 = undivided\" }),\n  crossSlope: Inputs.range([1.5, 6], { value: 2, step: 0.5, label: \"Travel-Lane Cross Slope (%)\" })\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\ncs_travelWidthOneDir = cs_inputs.lanesPerDir * cs_inputs.laneWidth\ncs_totalTravelWidth = 2 * cs_travelWidthOneDir\ncs_totalShoulderWidth = 2 * cs_inputs.shoulderWidth\ncs_totalWidth = cs_totalTravelWidth + cs_totalShoulderWidth + cs_inputs.medianWidth\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Total Cross-Section Width\", cs_totalWidth.toFixed(1), \"ft\", { highlight: true }),\n  statCard(\"Travel Lanes (both directions)\", cs_totalTravelWidth.toFixed(1), \"ft\", { sub: `${cs_inputs.lanesPerDir * 2} lanes total` }),\n  statCard(\"Shoulders (both sides)\", cs_totalShoulderWidth.toFixed(1), \"ft\"),\n  statCard(\"Median\", cs_inputs.medianWidth.toFixed(1), \"ft\")\n)\n\n\n\n\n\n\n\n\n\nShow the calculation code\n{\n  const scale = 8;\n  const laneW = cs_inputs.laneWidth * scale, shW = cs_inputs.shoulderWidth * scale, medW = cs_inputs.medianWidth * scale;\n  const totalW = cs_totalWidth * scale;\n  const H = 90, svgH = 150;\n  const segs = [];\n  let x = 0;\n  segs.push({ x0: x, x1: x + shW, fill: gbPalette.yellow, label: \"Shoulder\" }); x += shW;\n  for (let i = 0; i &lt; cs_inputs.lanesPerDir; i++) { segs.push({ x0: x, x1: x + laneW, fill: gbPalette.blue, label: \"Lane\" }); x += laneW; }\n  if (medW &gt; 0) { segs.push({ x0: x, x1: x + medW, fill: gbPalette.green, label: \"Median\" }); x += medW; }\n  for (let i = 0; i &lt; cs_inputs.lanesPerDir; i++) { segs.push({ x0: x, x1: x + laneW, fill: gbPalette.blue, label: \"Lane\" }); x += laneW; }\n  segs.push({ x0: x, x1: x + shW, fill: gbPalette.yellow, label: \"Shoulder\" }); x += shW;\n\n  const rects = segs.map(s =&gt; svg`&lt;rect x=\"${s.x0}\" y=\"${(svgH-H)/2}\" width=\"${s.x1 - s.x0}\" height=\"${H}\" fill=\"${s.fill}\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-opacity=\"0.25\"&gt;&lt;/rect&gt;`);\n  const clX = shW + (cs_inputs.lanesPerDir * laneW) + medW / 2;\n\n  return html`&lt;div class=\"gb-diagram-frame\"&gt;\n    &lt;svg width=\"${Math.max(totalW, 300)}\" height=\"${svgH}\" viewBox=\"0 0 ${Math.max(totalW,300)} ${svgH}\"&gt;\n      ${rects}\n      &lt;line x1=\"${clX}\" y1=\"${(svgH-H)/2 - 6}\" x2=\"${clX}\" y2=\"${(svgH-H)/2 + H + 6}\" stroke=\"currentColor\" stroke-dasharray=\"6,4\" stroke-opacity=\"0.6\"&gt;&lt;/line&gt;\n      &lt;text x=\"4\" y=\"14\" font-size=\"11\" fill=\"currentColor\" opacity=\"0.7\"&gt;← ${cs_inputs.shoulderWidth} ft shoulder&lt;/text&gt;\n      &lt;text x=\"${totalW - 4}\" y=\"14\" font-size=\"11\" fill=\"currentColor\" opacity=\"0.7\" text-anchor=\"end\"&gt;shoulder ${cs_inputs.shoulderWidth} ft →&lt;/text&gt;\n    &lt;/svg&gt;\n    &lt;div style=\"font-size:0.85rem;color:var(--gb-ink-2);margin-top:0.35rem;\"&gt;\n      Drawn to scale (not to height) — blue = travel lanes, yellow = shoulders, green = median. Dashed line marks the roadway centerline.\n    &lt;/div&gt;\n  &lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nSensitivity: Total Width vs. Number of Lanes, across lane widths\n\n\nShow the calculation code\ncs_laneWidthSet = [9, 10, 11, 12]\ncs_lanesRange = d3.range(1, 5)\ncs_sensData = cs_laneWidthSet.flatMap(lw =&gt;\n  cs_lanesRange.map(n =&gt; ({ Lanes: n, Width: 2 * n * lw + cs_totalShoulderWidth + cs_inputs.medianWidth, LaneWidth: lw + \" ft lanes\" }))\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 380,\n  marginLeft: 60,\n  x: { label: \"Travel Lanes per Direction →\", domain: [1, 4], ticks: [1,2,3,4] },\n  y: { label: \"↑ Total Cross-Section Width (ft)\", grid: true },\n  color: { legend: true, label: \"\", domain: cs_laneWidthSet.map(lw =&gt; lw + \" ft lanes\"), range: gbCategorical },\n  marks: [\n    Plot.line(cs_sensData, { x: \"Lanes\", y: \"Width\", stroke: \"LaneWidth\", strokeWidth: 2 }),\n    Plot.dot(cs_sensData, { x: \"Lanes\", y: \"Width\", stroke: \"LaneWidth\", r: 3 }),\n    Plot.ruleX([cs_inputs.lanesPerDir], { stroke: \"currentColor\", strokeOpacity: 0.3, strokeDasharray: \"4,4\" })\n  ]\n})\n\n\n\n\n\n\n\n\nHolding shoulder and median widths fixed at your current calculator settings — only lane count and lane width vary across this chart.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 4 — Cross-Section Elements</span>"
+    ]
+  },
+  {
+    "objectID": "ch04-cross-section.html#medians-curbs-and-the-rest-of-the-cross-section",
+    "href": "ch04-cross-section.html#medians-curbs-and-the-rest-of-the-cross-section",
+    "title": "5  Chapter 4 — Cross-Section Elements",
+    "section": "5.3 Medians, curbs, and the rest of the cross section",
+    "text": "5.3 Medians, curbs, and the rest of the cross section\nA median does more than separate opposing traffic — a sufficiently wide one can store a left-turning vehicle clear of through traffic, host a pedestrian refuge island, or carry stormwater drainage. AASHTO distinguishes raised, depressed, and flush (painted) medians, each with different safety and drainage trade-offs: a depressed median is excellent at containing stormwater and absorbing errant vehicles, but complicates any future addition of a continuous left-turn lane, while a flush median offers maximum flexibility at the cost of not physically preventing a crossover crash.\nCurbs shift the safety conversation entirely: an unmounted curb face can itself become a hazard for a vehicle traveling at higher speed, which is why curbs are far more common on low-speed urban and local streets than on higher-speed rural and freeway cross sections. Where curbs, sidewalks, and bicycle facilities do appear, the 7th edition’s multimodal emphasis (see Chapter 1) treats their widths as core cross-section decisions rather than an afterthought bolted on at the edge of the pavement.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 4 — Cross-Section Elements</span>"
+    ]
+  },
+  {
+    "objectID": "ch04-cross-section.html#whats-next",
+    "href": "ch04-cross-section.html#whats-next",
+    "title": "5  Chapter 4 — Cross-Section Elements",
+    "section": "5.4 What’s next",
+    "text": "5.4 What’s next\nChapters 5 through 8 apply everything so far — design speed, sight distance, curve geometry, cross section — to the Green Book’s four functional classes in turn, starting with the quietest end of the network: Chapter 5, Local Roads and Streets.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 4 — Cross-Section Elements</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html",
+    "href": "ch05-local-roads.html",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "",
+    "text": "6.1 Chapter Summary\nLocal roads and streets are the quietest end of the functional-classification spectrum introduced in Chapter 1: every trip on the network starts and ends on one, even if most of the trip’s distance is covered on a collector, arterial, or freeway. Because their job is direct land access rather than through movement, local facilities get the most design latitude in the entire book — and the biggest split in how they’re designed depends on a single question: rural or urban?",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html#chapter-summary",
+    "href": "ch05-local-roads.html#chapter-summary",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "",
+    "text": "Local roads in rural areas (§5.2) serve farms, small settlements, and low-density development. Minimum design speed is set primarily by terrain and traffic volume, not by any fixed rule — a winding two-lane road through mountainous terrain is allowed a much lower design speed than the same functional class on flat, open land, simply because the cost of forcing a higher-speed design through difficult terrain rarely pays for itself at these traffic levels.\nLocal streets in urban areas (§5.3) serve a fundamentally different job: they’re as much about land access, on-street parking, and pedestrian/bicyclist comfort as they are about moving cars at all. Design speed is typically low by deliberate choice — narrow lanes, tight curb-return radii, and on-street parking all discourage the higher speeds that would make these streets uncomfortable for the residents who actually live on them.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nIf Chapters 2–4 are the toolbox, Chapters 5–8 are the four rooms of the house that toolbox gets used in. Local roads are the room with the least foot traffic and the most flexibility — the standards here bend more than anywhere else in the book, because the consequences of a tight curve or a narrow shoulder are smaller when volumes are this low.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html#interactive-minimum-design-speed-for-rural-local-roads",
+    "href": "ch05-local-roads.html#interactive-minimum-design-speed-for-rural-local-roads",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "6.2 Interactive: Minimum Design Speed for Rural Local Roads",
+    "text": "6.2 Interactive: Minimum Design Speed for Rural Local Roads\nAASHTO ties the minimum recommended design speed for a rural local road to two things at once: the terrain it crosses and the traffic volume it needs to carry. Pick both below.\n\n\nShow the calculation code\nlr_speedTable = ({\n  \"Level\": [[50, 30], [250, 30], [400, 40], [2000, 50], [Infinity, 50]],\n  \"Rolling\": [[50, 20], [250, 30], [400, 30], [2000, 40], [Infinity, 40]],\n  \"Mountainous\": [[50, 20], [250, 20], [400, 20], [2000, 30], [Infinity, 30]]\n})\n\nviewof lr_inputs = Inputs.form({\n  terrain: Inputs.radio([\"Level\", \"Rolling\", \"Mountainous\"], { value: \"Rolling\", label: \"Terrain type\" }),\n  volume: Inputs.range([10, 4000], { value: 300, step: 10, label: \"Design traffic volume (veh/day)\" })\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nlr_lookup = {\n  const bins = lr_speedTable[lr_inputs.terrain];\n  for (const [upper, speed] of bins) {\n    if (lr_inputs.volume &lt;= upper) return speed;\n  }\n  return bins[bins.length - 1][1];\n}\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatCard(\"Minimum Recommended Design Speed\", lr_lookup, \"mph\", { highlight: true, sub: `${lr_inputs.terrain} terrain, ${lr_inputs.volume.toLocaleString()} veh/day` })\n\n\n\n\n\n\n\n\n\nShow the calculation code\nlr_chartData = [\"Level\", \"Rolling\", \"Mountainous\"].flatMap(terrain =&gt;\n  lr_speedTable[terrain].filter(([upper]) =&gt; upper !== Infinity).map(([upper, speed]) =&gt; ({ Terrain: terrain, Volume: upper, Speed: speed }))\n)\nPlot.plot({\n  width: 700,\n  height: 340,\n  marginLeft: 55,\n  x: { label: \"Design Volume threshold (veh/day) →\", type: \"log\" },\n  y: { label: \"↑ Minimum Design Speed (mph)\", grid: true, domain: [0, 60] },\n  color: { legend: true, label: \"\", domain: [\"Level\", \"Rolling\", \"Mountainous\"], range: [gbPalette.blue, gbPalette.orange, gbPalette.red] },\n  marks: [\n    Plot.line(lr_chartData, { x: \"Volume\", y: \"Speed\", stroke: \"Terrain\", strokeWidth: 2 }),\n    Plot.dot(lr_chartData, { x: \"Volume\", y: \"Speed\", stroke: \"Terrain\", r: 4 })\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nReproduces Green Book Table 5-1 — “Minimum Design Speeds for Local Roads in Rural Areas.” Rougher terrain and lower volumes both pull the recommended minimum speed down, since the cost of a higher-speed design climbs fast in difficult terrain while the safety and mobility benefit stays small at low traffic levels.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html#rural-local-roads-the-everyday-two-lane-road",
+    "href": "ch05-local-roads.html#rural-local-roads-the-everyday-two-lane-road",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "6.3 Rural local roads: the everyday two-lane road",
+    "text": "6.3 Rural local roads: the everyday two-lane road\nMost of the rural local-road network is exactly what you’d picture: an unstriped or minimally-striped two-lane road, often with gravel or narrow paved shoulders, connecting farms and small communities to the rest of the network. Beyond design speed, this section of the book covers grades (allowed to be noticeably steeper than on higher classes, since low speeds and low volumes make a steep grade far less consequential), cross slope, and alignment — all scaled down from the Chapter 3 and 4 methods to match the low-speed, low-volume reality of these roads.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html#urban-local-streets-access-first-speed-last",
+    "href": "ch05-local-roads.html#urban-local-streets-access-first-speed-last",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "6.4 Urban local streets: access first, speed last",
+    "text": "6.4 Urban local streets: access first, speed last\nIn the urban and urban-core contexts introduced in Chapter 1, a local street’s job flips almost entirely: it exists to give households and businesses frontage access, not to move traffic efficiently. Three design themes dominate this half of the chapter:\n\nOn-street parking is treated as a legitimate, planned use of the cross section, not a leftover space — it also acts as a physical buffer between moving traffic and the sidewalk.\nTraffic calming — tighter curb-return radii, narrower lanes, curb extensions — is explicitly endorsed as an appropriate design response on local streets, a marked departure from the “wider and straighter is always safer” instinct that governs higher-speed facilities.\nPedestrian and bicyclist comfort gets first priority in the urban-core context in particular, consistent with the multimodal framework introduced in Chapter 1: a local street in a dense downtown core is judged as much by how comfortable it is to walk or bike on as by how efficiently it moves cars.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch05-local-roads.html#whats-next",
+    "href": "ch05-local-roads.html#whats-next",
+    "title": "6  Chapter 5 — Local Roads and Streets",
+    "section": "6.5 What’s next",
+    "text": "6.5 What’s next\nChapter 6 moves one step up the functional-classification ladder to collector roads and streets — the layer of the network that gathers trips off local streets and feeds them toward arterials.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 5 — Local Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html",
+    "href": "ch06-collector-roads.html",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "",
+    "text": "7.1 Chapter Summary\nIf a local street is a driveway for the whole neighborhood, a collector is the neighborhood’s on-ramp to the rest of the network. Its job sits squarely between the two extremes of the functional-classification spectrum: gather trips off local roads and streets, and feed them toward arterials — while still providing a meaningful amount of direct land access along the way. That dual role (part through-movement, part access) is what separates a collector’s design criteria from both its quieter and busier neighbors.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html#chapter-summary",
+    "href": "ch06-collector-roads.html#chapter-summary",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "",
+    "text": "Collectors in rural areas (§6.2) typically allow noticeably higher design speeds than rural local roads at the same terrain and volume, reflecting their greater emphasis on connecting communities rather than just serving individual parcels.\nCollectors in urban areas (§6.3) balance that same through-movement role against denser abutting development, more frequent intersections, and — depending on context class — meaningful pedestrian, bicycle, and transit activity.\nA dedicated subsection on collectors in the rural town context (§6.2.11) reflects the same context-classification thinking introduced in Chapter 1: a collector passing through a small town’s compact core needs a lower, more forgiving design speed than the same functional class out in open countryside, even though nothing about its traffic function has changed.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html#interactive-local-roads-vs.-collectors-how-much-does-functional-class-change-the-speed",
+    "href": "ch06-collector-roads.html#interactive-local-roads-vs.-collectors-how-much-does-functional-class-change-the-speed",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "7.2 Interactive: Local Roads vs. Collectors — how much does functional class change the speed?",
+    "text": "7.2 Interactive: Local Roads vs. Collectors — how much does functional class change the speed?\nBoth chapters tie minimum design speed to terrain and volume, but collectors are consistently designed faster. Compare the two side by side.\n\n\nShow the calculation code\ncr_localTable = ({\n  \"Level\": [30, 40, 50],\n  \"Rolling\": [20, 30, 40],\n  \"Mountainous\": [20, 20, 30]\n})\ncr_collectorTable = ({\n  \"Level\": [40, 50, 60],\n  \"Rolling\": [30, 40, 50],\n  \"Mountainous\": [20, 30, 40]\n})\ncr_volumeLabels = [\"Low volume\", \"Medium volume\", \"High volume\"]\n\nviewof cr_terrain = Inputs.radio([\"Level\", \"Rolling\", \"Mountainous\"], { value: \"Rolling\", label: \"Terrain type\" })\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\ncr_data = cr_volumeLabels.flatMap((label, i) =&gt; ([\n  { Volume: label, Class: \"Local Road (Ch. 5)\", Speed: cr_localTable[cr_terrain][i] },\n  { Volume: label, Class: \"Collector (Ch. 6)\", Speed: cr_collectorTable[cr_terrain][i] }\n]))\nPlot.plot({\n  width: 700,\n  height: 360,\n  marginLeft: 55,\n  x: { label: null },\n  y: { label: \"↑ Minimum Design Speed (mph)\", grid: true, domain: [0, 65] },\n  color: { legend: true, label: \"\", domain: [\"Local Road (Ch. 5)\", \"Collector (Ch. 6)\"], range: [gbPalette.aqua, gbPalette.blue] },\n  fx: { label: null },\n  marks: [\n    Plot.barY(cr_data, { x: \"Class\", y: \"Speed\", fx: \"Volume\", fill: \"Class\" }),\n    Plot.text(cr_data, { x: \"Class\", y: \"Speed\", fx: \"Volume\", text: d =&gt; d.Speed, dy: -6, fontSize: 11 })\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nReproduces the terrain-and-volume structure of Green Book Tables 5-1 and 6-1 side by side. At the same terrain and relative volume tier, a rural collector is typically designed 10 mph faster than a rural local road — the clearest possible illustration of what “functional classification” actually buys you in the design process.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html#rural-collectors-connecting-communities",
+    "href": "ch06-collector-roads.html#rural-collectors-connecting-communities",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "7.3 Rural collectors: connecting communities",
+    "text": "7.3 Rural collectors: connecting communities\nBeyond the higher design-speed floor shown above, rural collectors get correspondingly gentler maximum grades and somewhat more generous alignment criteria than local roads at the same terrain type — reflecting the expectation that a collector carries more through-traffic over longer distances, so the cumulative cost of a slow, winding alignment matters more.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html#urban-collectors-and-the-rural-town-transition",
+    "href": "ch06-collector-roads.html#urban-collectors-and-the-rural-town-transition",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "7.4 Urban collectors and the rural-town transition",
+    "text": "7.4 Urban collectors and the rural-town transition\nIn urban areas, collectors take on a more balanced identity: still handling meaningful through-traffic, but now doing so alongside driveways, on-street parking, and cross streets at a much higher density than their rural counterparts. The chapter also addresses a specific, easy-to-overlook design problem: what happens when a rural collector, designed for 50 or 60 mph in open country, suddenly enters a small town’s Main Street? Section 6.2.11 (Design of Collectors in the Rural Town Context) and the related guidance on speed transitions entering rural towns (§6.2.10) both exist specifically to manage that transition — using cues like narrowing lane widths, gateway treatments, and tighter roadside development to signal “slow down” well before a posted speed-limit sign could do the job alone.\n\n\n\n\n\n\nTipTry it yourself\n\n\n\nA collector approaches a rural town at 55 mph design speed. The town’s Main Street, three blocks ahead, needs a 25 mph operating speed to be safe for pedestrians. What geometric and roadside cues — beyond a speed-limit sign — would you use to get drivers to actually slow down before they arrive? (This is exactly the problem Green Book §6.2.10 is written to solve.)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch06-collector-roads.html#whats-next",
+    "href": "ch06-collector-roads.html#whats-next",
+    "title": "7  Chapter 6 — Collector Roads and Streets",
+    "section": "7.5 What’s next",
+    "text": "7.5 What’s next\nChapter 7 covers arterial roads and streets — the busiest facilities that still allow substantial direct access, and the point in the functional-classification ladder where access management starts to become one of the central design problems.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 6 — Collector Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html",
+    "href": "ch07-arterial-roads.html",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "",
+    "text": "8.1 Chapter Summary\nArterials carry the heaviest traffic loads of any facility that still allows substantial direct property access — and that combination is exactly what makes this chapter’s central design problem so persistent: mobility and access are in direct tension, and every arterial design decision is really a decision about which one wins at a given location. A rural arterial connecting two cities leans hard toward mobility (higher design speed, longer spacing between intersections); an urban arterial lined with shops and offices leans harder toward access (more frequent signals, on-street parking, dedicated turn lanes) — and most real arterials sit somewhere between the two, context by context.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html#chapter-summary",
+    "href": "ch07-arterial-roads.html#chapter-summary",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "",
+    "text": "Arterials in rural areas (§7.2) are designed with generous sight distance and relatively high design speeds, since they’re often the highest-speed non-freeway option connecting communities across longer distances.\nArterials in urban areas (§7.3) shift emphasis toward managing the friction created by driveways, cross streets, and turning traffic — which is where access management and median design become the chapter’s defining topics.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nA freeway (Chapter 8) refuses access entirely to protect speed. A local street (Chapter 5) welcomes access and gives up on speed. An arterial is the facility that has to do both jobs at once, on the same roadway, and the tools in this chapter — medians, turn lanes, driveway spacing, signal spacing — are the compromises that make that possible.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html#interactive-median-treatment-trade-offs",
+    "href": "ch07-arterial-roads.html#interactive-median-treatment-trade-offs",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "8.2 Interactive: Median Treatment Trade-offs",
+    "text": "8.2 Interactive: Median Treatment Trade-offs\nUrban arterials generally choose from three median treatments. Pick one to see its main trade-offs.\n\n\nShow the calculation code\nar_medians = [\n  {\n    key: \"twltl\",\n    name: \"Two-Way Left-Turn Lane (TWLTL)\",\n    access: 5, safety: 2, capacity: 3,\n    note: \"Maximizes driveway and side-street access — any vehicle can turn left from either direction using the shared center lane. Simple and flexible, but offers no physical separation between opposing traffic and no pedestrian refuge.\"\n  },\n  {\n    key: \"raised\",\n    name: \"Raised (Non-Traversable) Median\",\n    access: 2, safety: 5, capacity: 4,\n    note: \"Physically blocks left turns and crossing movements except at designated median openings. Substantially reduces crash frequency and severity, and can double as a pedestrian refuge — at the cost of forcing some trips into out-of-direction U-turns.\"\n  },\n  {\n    key: \"flush\",\n    name: \"Flush (Painted) Median\",\n    access: 4, safety: 3, capacity: 3,\n    note: \"A painted, traversable median offering a middle ground: some separation of opposing traffic and occasional turn storage, without fully committing to either the flexibility of a TWLTL or the control of a raised median.\"\n  },\n  {\n    key: \"undivided\",\n    name: \"Undivided (No Median)\",\n    access: 5, safety: 1, capacity: 2,\n    note: \"Simplest and narrowest cross section, but offers the least crash protection — left-turning vehicles block the through lane behind them, and there is no pedestrian refuge at all.\"\n  }\n]\n\nviewof ar_pick = Inputs.select(ar_medians, { label: \"Median treatment\", format: m =&gt; m.name, value: ar_medians[1] })\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\ngbAlert(\"good\", ar_pick.name + \":\", \" \" + ar_pick.note)\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 500,\n  height: 220,\n  marginLeft: 90,\n  x: { label: \"← lower · higher →\", domain: [0, 5], ticks: [] },\n  y: { label: null },\n  marks: [\n    Plot.barX([\n      { metric: \"Access for driveways/turns\", value: ar_pick.access },\n      { metric: \"Crash safety\", value: ar_pick.safety },\n      { metric: \"Through-traffic capacity\", value: ar_pick.capacity }\n    ], { x: \"value\", y: \"metric\", fill: gbPalette.blue })\n  ]\n})\n\n\n\n\n\n\n\n\nRatings are illustrative (1–5 scale) to show the shape of the trade-off, not precise AASHTO figures — the real book presents this as qualitative guidance (Green Book §7.3 and Table 4-2) rather than a numeric score, since the right choice depends heavily on context, adjacent land use, and crash history.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html#access-management-the-arterials-core-design-problem",
+    "href": "ch07-arterial-roads.html#access-management-the-arterials-core-design-problem",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "8.3 Access management: the arterial’s core design problem",
+    "text": "8.3 Access management: the arterial’s core design problem\nEvery driveway, cross street, or median opening along an arterial is a location where a through vehicle might suddenly meet a turning one — so the number and spacing of those access points is, in a very real sense, a safety decision disguised as a land-use decision. Access management techniques covered in this chapter include:\n\nDriveway spacing standards, scaled to the arterial’s design speed (higher speeds need longer spacing to give drivers time to react to a vehicle entering or leaving a driveway).\nCorner clearance — keeping driveways a minimum distance from intersections so turning and through movements don’t conflict with each other at the same location.\nSignal spacing and coordination, so through traffic can move in reasonably efficient “platoons” rather than stopping at every single block.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html#rural-arterials-sight-distance-at-higher-speeds",
+    "href": "ch07-arterial-roads.html#rural-arterials-sight-distance-at-higher-speeds",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "8.4 Rural arterials: sight distance at higher speeds",
+    "text": "8.4 Rural arterials: sight distance at higher speeds\nOn the rural side of the chapter, the emphasis shifts back toward the sight-distance and alignment tools from Chapter 3, simply applied at the higher design speeds arterials typically carry between communities. Passing sight distance in particular becomes a recurring design concern on two-lane rural arterials, for exactly the reasons explored in Chapter 3’s passing-sight-distance calculator.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch07-arterial-roads.html#whats-next",
+    "href": "ch07-arterial-roads.html#whats-next",
+    "title": "8  Chapter 7 — Arterial Roads and Streets",
+    "section": "8.5 What’s next",
+    "text": "8.5 What’s next\nChapter 8 covers freeways — the functional class that resolves the access-versus-mobility tension by eliminating direct access altogether.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7 — Arterial Roads and Streets</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html",
+    "href": "ch08-freeways.html",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "",
+    "text": "9.1 Chapter Summary\nA freeway resolves the access-versus-mobility tension that defines Chapter 7 by simply refusing to compromise: full control of access, meaning no driveways, no at-grade intersections, and no direct property access anywhere along the mainline. Every entry and exit happens at a grade-separated interchange (the subject of Chapter 10), which is what allows freeways to sustain the highest design speeds and the highest traffic volumes of any facility type in the book.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html#chapter-summary",
+    "href": "ch08-freeways.html#chapter-summary",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "",
+    "text": "General design considerations (§8.2) cover the freeway-specific cross-section elements that don’t really exist elsewhere in the book: full-width paved shoulders on both sides of every lane, wide or physically-barriered medians, and consistent lane-balance rules at every interchange so the number of lanes never drops unexpectedly.\nFreeways in rural areas (§8.3) typically run at the top of the book’s design-speed range, often 60–80 mph, with correspondingly generous horizontal and vertical geometry pulled straight from the Chapter 3 equations.\nFreeways in urban areas (§8.4) fight the same battle at higher volumes and tighter right-of-way — weaving sections, auxiliary lanes, and collector-distributor roads all exist specifically to manage the traffic turbulence created by closely-spaced urban interchanges.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nEvery other functional class in this book is a negotiation between moving traffic and serving adjacent land. A freeway ends the negotiation: it moves traffic, full stop, and every design element exists to protect that one job — which is exactly why it can safely carry traffic at the highest speeds anywhere in the book.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html#interactive-a-simplified-lane-count-estimator",
+    "href": "ch08-freeways.html#interactive-a-simplified-lane-count-estimator",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "9.2 Interactive: A Simplified Lane-Count Estimator",
+    "text": "9.2 Interactive: A Simplified Lane-Count Estimator\nThe number of through lanes a freeway needs is, at its core, a capacity question: how much traffic has to move through in the peak direction, divided by how much traffic a single lane can actually carry. The real Highway Capacity Manual method accounts for heavy vehicles, terrain, peaking patterns, and more — but the shape of the answer is easy to see with a simplified version.\n\n\nShow the calculation code\nviewof fw_inputs = Inputs.form({\n  ddhv: Inputs.range([500, 12000], { value: 4200, step: 100, label: \"Directional Design Hourly Volume (veh/h)\" }),\n  perLaneCapacity: Inputs.range([1500, 2400], { value: 2000, step: 50, label: \"Assumed capacity per lane (pc/h/ln)\" })\n})\n\n\n\n\n\n\n\n\n\nShow the calculation code\nfw_lanesExact = fw_inputs.ddhv / fw_inputs.perLaneCapacity\nfw_lanesNeeded = Math.ceil(fw_lanesExact)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Lanes Needed (rounded up)\", fw_lanesNeeded, \"lanes\", { highlight: true }),\n  statCard(\"Exact ratio\", fw_lanesExact.toFixed(2), \"lanes\", { sub: \"DDHV ÷ per-lane capacity\" })\n)\n\n\n\n\n\n\n\n\n\nShow the calculation code\ngbAlert(\"warning\", \"Planning-level estimate only:\", \" the real Highway Capacity Manual procedure adjusts per-lane capacity for heavy-vehicle percentage, terrain, driver population, and peak-hour factor — this widget only shows the core relationship between demand and capacity, not a substitute for a full capacity analysis.\")\n\n\n\n\n\n\n\n\nFreeway base capacity under ideal free-flow conditions is commonly cited around 2,000–2,400 passenger cars per hour per lane; real-world usable capacity is almost always lower once trucks, grades, and imperfect free-flow conditions are accounted for — which is exactly why the slider defaults below the ideal maximum.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html#cross-section-the-freeway-specific-elements",
+    "href": "ch08-freeways.html#cross-section-the-freeway-specific-elements",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "9.3 Cross section: the freeway-specific elements",
+    "text": "9.3 Cross section: the freeway-specific elements\nTwo cross-section features show up on freeways and essentially nowhere else in the functional-classification hierarchy:\n\nFull-width paved shoulders on both sides of every direction of travel — usually 10 to 12 ft on the outer (right) side and a narrower width on the inner (left, median-side) shoulder — giving disabled vehicles a place to stop completely clear of the through lanes at the highest speeds in the book.\nMedian treatment built around high-speed crash containment, ranging from wide grassed/depressed medians on rural freeways to physical median barriers where right-of-way is constrained, particularly common on urban freeways where median width is often the first thing sacrificed to fit more through lanes.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html#weaving-auxiliary-lanes-and-the-urban-freeway-problem",
+    "href": "ch08-freeways.html#weaving-auxiliary-lanes-and-the-urban-freeway-problem",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "9.4 Weaving, auxiliary lanes, and the urban freeway problem",
+    "text": "9.4 Weaving, auxiliary lanes, and the urban freeway problem\nUrban freeways pack interchanges close enough together that a driver entering at one ramp and exiting at the very next one has to cross the entire width of merging and diverging traffic in a short distance — a maneuver called weaving. This chapter’s urban-freeway guidance leans heavily on tools that manage that turbulence: auxiliary lanes that extend an on-ramp’s added lane through to the next off-ramp so weaving traffic has a dedicated lane rather than fighting through traffic, and collector-distributor roads that pull all the entering and exiting movements for a cluster of closely-spaced ramps onto a separate parallel roadway, keeping the mainline itself free of that turbulence entirely.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch08-freeways.html#whats-next",
+    "href": "ch08-freeways.html#whats-next",
+    "title": "9  Chapter 8 — Freeways",
+    "section": "9.5 What’s next",
+    "text": "9.5 What’s next\nChapter 9 steps back down from the freeway’s fully grade-separated world to the opposite extreme: at-grade intersections, where every functional class from local street to arterial has to resolve conflicting movements using sight distance and geometry rather than by simply separating traffic in space.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 8 — Freeways</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html",
+    "href": "ch09-intersections.html",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "",
+    "text": "10.1 Chapter Summary\nEvery geometric decision made in Chapters 2 through 8 — speed, sight distance, cross section, functional class — collides, figuratively, at the intersection. Chapter 9 is where two roadways’ worth of design controls have to be reconciled at once, and it is one of the longest and most detail-heavy chapters in the entire book.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#chapter-summary",
+    "href": "ch09-intersections.html#chapter-summary",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "",
+    "text": "Intersection sight distance (ISD) is the central quantitative tool: a stopped driver on the minor road must be able to see far enough down the major road to safely complete a turn or crossing before an approaching vehicle arrives. The 7th edition organizes this into lettered cases (B1: left turn from stop, B2: right turn from stop, B3: crossing maneuver, C: yield-controlled approaches, F: left turns from the major road), each with its own time-gap assumption reflecting how long that specific maneuver actually takes.\nChannelization — islands, turn lanes, and tapers — separates conflicting movements in space and time, reducing the number of ways two vehicles can hit each other at a given intersection.\nTurning-roadway design sizes curb-return radii and auxiliary turn lanes around the design vehicle chosen in Chapter 2 — a WB-67 tractor-trailer needs a dramatically larger curb radius than a passenger car to complete the same turn without running over the curb or encroaching into an adjacent lane.\nControl type (signal, all-way stop, roundabout, two-way stop) is chosen based on volume, safety history, and — again — context classification, tying the whole chapter back to the framework introduced in Chapter 1.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nStopping sight distance asks, “can I see the danger in time to stop?” Intersection sight distance asks a subtly different question: “can I see far enough down that highway to know it’s safe to go?” Same 1.47 × speed × time skeleton, completely different design problem.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#key-equations-intersection-sight-distance",
+    "href": "ch09-intersections.html#key-equations-intersection-sight-distance",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "10.2 Key Equations: Intersection Sight Distance",
+    "text": "10.2 Key Equations: Intersection Sight Distance\n\\[\nISD = 1.47 \\times V_{major} \\times t_g\n\\]\n\n\n\n\n\n\n\n\nSymbol\nMeaning\nUnits\n\n\n\n\n\\(ISD\\)\nIntersection sight distance (length of sight triangle leg along the major road)\nft\n\n\n\\(V_{major}\\)\nDesign speed of the major road\nmph\n\n\n\\(t_g\\)\nTime gap needed for the minor-road vehicle to complete its maneuver\ns\n\n\n\n\\(t_g\\) is a small lookup, not a free variable — AASHTO ties it to the maneuver type and the design vehicle (Table 9-6 for left turns, Table 9-8 for right turns/crossings), with additional seconds added for extra lanes to cross or steep minor-road approach grades:\n\n\n\n\n\n\n\n\n\n\nCase\nPassenger Car\nSingle-Unit Truck\nCombination Truck\nAdjustments\n\n\n\n\nB1 — Left turn from stop\n7.5 s\n9.5 s\n11.5 s\n+0.5 s (car) / +0.7 s (truck) per extra lane crossed beyond the first; +0.2 s per % of minor-road grade over 3%\n\n\nB2 / B3 — Right turn or crossing from stop\n6.5 s\n8.5 s\n10.5 s\n+0.1 s per % of minor-road grade over 3%",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#interactive-calculator-intersection-sight-distance",
+    "href": "ch09-intersections.html#interactive-calculator-intersection-sight-distance",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "10.3 Interactive Calculator: Intersection Sight Distance",
+    "text": "10.3 Interactive Calculator: Intersection Sight Distance\n\n\nShow the calculation code\nisd_baseGaps = ({\n  \"Left turn from stop (Case B1)\": { car: 7.5, su: 9.5, combo: 11.5, laneAdjCar: 0.5, laneAdjTruck: 0.7, gradeAdj: 0.2 },\n  \"Right turn / crossing from stop (Case B2 / B3)\": { car: 6.5, su: 8.5, combo: 10.5, laneAdjCar: 0, laneAdjTruck: 0, gradeAdj: 0.1 }\n})\n\nviewof isd_inputs = Inputs.form({\n  Vmajor: Inputs.range([20, 80], { value: 55, step: 1, label: \"Major-Road Design Speed (mph)\" }),\n  maneuver: Inputs.radio(Object.keys(isd_baseGaps), { value: \"Left turn from stop (Case B1)\", label: \"Minor-Road Maneuver\" }),\n  vehicle: Inputs.radio([\"car\", \"su\", \"combo\"], { value: \"car\", label: \"Minor-Road Design Vehicle\", format: v =&gt; ({car: \"Passenger Car\", su: \"Single-Unit Truck\", combo: \"Combination Truck\"})[v] }),\n  extraLanes: Inputs.range([0, 4], { value: 0, step: 1, label: \"Extra Lanes/Median-Equivalent Crossed (beyond the first)\" }),\n  approachGrade: Inputs.range([0, 8], { value: 0, step: 1, label: \"Minor-Road Approach Grade (%, upgrade)\" })\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nisd_gapSet = isd_baseGaps[isd_inputs.maneuver]\nisd_baseTg = isd_gapSet[isd_inputs.vehicle]\nisd_laneAdj = isd_inputs.extraLanes * (isd_inputs.vehicle === \"car\" ? isd_gapSet.laneAdjCar : isd_gapSet.laneAdjTruck)\nisd_gradeAdj = Math.max(0, isd_inputs.approachGrade - 3) * isd_gapSet.gradeAdj\nisd_tg = isd_baseTg + isd_laneAdj + isd_gradeAdj\nisd_ISD = 1.47 * isd_inputs.Vmajor * isd_tg\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nstatRow(\n  statCard(\"Intersection Sight Distance\", isd_ISD.toFixed(0), \"ft\", { highlight: true }),\n  statCard(\"Total Time Gap, t_g\", isd_tg.toFixed(2), \"s\", { sub: `Base ${isd_baseTg}s + lane adj. ${isd_laneAdj.toFixed(2)}s + grade adj. ${isd_gradeAdj.toFixed(2)}s` })\n)\n\n\n\n\n\n\n\n\nSensitivity: ISD vs. Major-Road Speed, by maneuver and vehicle\n\n\nShow the calculation code\nisd_speeds = d3.range(20, 81, 2)\nisd_series = [\n  { label: \"Left turn — Passenger Car\", tg: isd_baseGaps[\"Left turn from stop (Case B1)\"].car },\n  { label: \"Left turn — Combination Truck\", tg: isd_baseGaps[\"Left turn from stop (Case B1)\"].combo },\n  { label: \"Right turn / crossing — Passenger Car\", tg: isd_baseGaps[\"Right turn / crossing from stop (Case B2 / B3)\"].car },\n  { label: \"Right turn / crossing — Combination Truck\", tg: isd_baseGaps[\"Right turn / crossing from stop (Case B2 / B3)\"].combo }\n]\nisd_data = isd_series.flatMap(s =&gt; isd_speeds.map(v =&gt; ({ V: v, ISD: 1.47 * v * s.tg, Series: s.label })))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 700,\n  height: 420,\n  marginLeft: 60,\n  x: { label: \"Major-Road Design Speed (mph) →\", domain: [20, 80] },\n  y: { label: \"↑ Intersection Sight Distance (ft)\", grid: true },\n  color: { legend: true, label: \"\", domain: isd_series.map(s =&gt; s.label), range: gbCategorical },\n  marks: [\n    Plot.line(isd_data, { x: \"V\", y: \"ISD\", stroke: \"Series\", strokeWidth: 2 }),\n    Plot.ruleX([isd_inputs.Vmajor], { stroke: \"currentColor\", strokeOpacity: 0.3, strokeDasharray: \"4,4\" }),\n    Plot.dot([{ V: isd_inputs.Vmajor, ISD: isd_ISD }], { x: \"V\", y: \"ISD\", r: 6, fill: gbPalette.red, stroke: \"white\", strokeWidth: 1.5 }),\n    Plot.tip(isd_data, Plot.pointerX({ x: \"V\", y: \"ISD\", stroke: \"Series\" }))\n  ]\n})",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#reference-typical-minimum-turning-radii-by-design-vehicle",
+    "href": "ch09-intersections.html#reference-typical-minimum-turning-radii-by-design-vehicle",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "10.4 Reference: Typical Minimum Turning Radii by Design Vehicle",
+    "text": "10.4 Reference: Typical Minimum Turning Radii by Design Vehicle\n\n\nShow the calculation code\ngbVehiclesRef = ([\n  { name: \"Passenger Car (P)\", radius: 24.0 },\n  { name: \"Single-Unit Truck (SU-30)\", radius: 42.0 },\n  { name: \"City Transit Bus (CITY-BUS)\", radius: 42.0 },\n  { name: \"Intermediate Semitrailer (WB-40)\", radius: 40.0 },\n  { name: \"Interstate Semitrailer (WB-62)\", radius: 45.0 },\n  { name: \"Interstate Semitrailer (WB-67)\", radius: 45.0 }\n])\ndataTable(\n  gbVehiclesRef.map(v =&gt; ({ Vehicle: v.name, \"Min. Design Turning Radius (ft)\": v.radius.toFixed(1) })),\n  [{ key: \"Vehicle\", label: \"Design Vehicle\" }, { key: \"Min. Design Turning Radius (ft)\", label: \"Min. Design Turning Radius (ft)\" }]\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRepresentative values for illustration — see the Design Vehicle Explorer in Chapter 2, and consult Green Book Table 2-5 / Section 2.8.2 for exact swept-path turning templates used in final intersection design.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#channelization-and-control-type",
+    "href": "ch09-intersections.html#channelization-and-control-type",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "10.5 Channelization and control type",
+    "text": "10.5 Channelization and control type\nBeyond sight distance, this chapter covers how an intersection physically separates conflicting movements. Channelization — raised or painted islands, dedicated turn lanes, and tapers — reduces the number of points where two vehicle paths can cross by giving each movement its own defined path rather than letting drivers negotiate a shared, undifferentiated pavement area. Control type selection (a two-way or all-way stop, a traffic signal, or a roundabout) then determines how conflicting movements take turns using the space channelization has organized, chosen based on traffic volume, crash history, and the same context-classification thinking introduced in Chapter 1 — a roundabout that works beautifully on a suburban arterial may be entirely the wrong tool for a dense urban-core grid.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch09-intersections.html#whats-next",
+    "href": "ch09-intersections.html#whats-next",
+    "title": "10  Chapter 9 — Intersections",
+    "section": "10.6 What’s next",
+    "text": "10.6 What’s next\nChapter 10 closes out the book with the intersection’s grade-separated cousin: interchanges, where conflicting movements are resolved by separating them in elevation rather than by sight distance and channelization alone.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 9 — Intersections</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html",
+    "href": "ch10-grade-separations.html",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "",
+    "text": "11.1 Chapter Summary\nChapter 9 solved conflicting movements with sight distance and channelization — drivers still cross paths, just carefully. Chapter 10 solves the same problem by removing the conflict entirely: a grade separation simply puts one roadway above the other, and an interchange adds the ramps that let traffic move between them. It’s the longest chapter in the book by page count, largely because “how do I connect two roads that cross at different elevations” turns out to have dozens of reasonable answers depending on traffic volumes, available right-of-way, and the crossroad’s own function.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#chapter-summary",
+    "href": "ch10-grade-separations.html#chapter-summary",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "",
+    "text": "Warrants for interchanges and grade separations (§10.2) — the chapter opens by asking when grade separation is even justified in the first place, since it is by far the most expensive way to resolve an intersection. Traffic volume, crash history, terrain, and the value of uninterrupted freeway flow all factor into the decision.\nGrade separation structures (§10.8) covers the bridges and their vertical/horizontal clearance requirements — independent of whether ramps are ever added at all. Sometimes a crossing is separated in grade purely to remove a dangerous or congested at-grade conflict, with no interchange ramps at all.\nInterchanges (§10.9) is where most of the chapter’s length lives: a catalog of interchange configurations, each a different answer to the trade-off between right-of-way footprint, capacity, cost, and how intuitively drivers can navigate it.\n\n\n\n\n\n\n\nTipPlain-language version\n\n\n\nAn intersection asks drivers to take turns. An interchange asks the road to take turns instead — building enough extra pavement, in enough dimensions, that no two traffic streams ever have to occupy the same space at the same time. That extra pavement is expensive, which is why this chapter spends so much effort matching the right interchange type to the traffic volumes actually present.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#interactive-comparing-interchange-types",
+    "href": "ch10-grade-separations.html#interactive-comparing-interchange-types",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "11.2 Interactive: Comparing Interchange Types",
+    "text": "11.2 Interactive: Comparing Interchange Types\n\n\nShow the calculation code\ngs_types = [\n  {\n    key: \"diamond\",\n    name: \"Diamond Interchange\",\n    footprint: 2, capacity: 3, driverIntuitiveness: 5,\n    note: \"The most common, most compact, and most intuitive interchange type — a simple pair of ramps on each side connecting the freeway to an at-grade crossroad. Works well at low-to-moderate crossroad volumes, but the two ramp terminals become standard signalized or stop-controlled intersections, which can bottleneck at higher volumes.\"\n  },\n  {\n    key: \"spdi\",\n    name: \"Single-Point Diamond Interchange (SPDI)\",\n    footprint: 3, capacity: 4, driverIntuitiveness: 3,\n    note: \"Collapses both ramp terminals into a single large signalized intersection beneath (or above) the freeway. Handles significantly higher crossroad volumes than a conventional diamond in a similar footprint, at the cost of a more complex, less intuitive single intersection for drivers and designers alike.\"\n  },\n  {\n    key: \"ddi\",\n    name: \"Diverging Diamond Interchange (DDI)\",\n    footprint: 2, capacity: 4, driverIntuitiveness: 2,\n    note: \"Temporarily shifts crossroad traffic to the left side of the road through the interchange, letting left turns onto the freeway ramps happen without crossing opposing traffic at a signal. Compact and efficient, but genuinely disorients first-time drivers, who have to consciously trust the geometry over their instincts.\"\n  },\n  {\n    key: \"cloverleaf\",\n    name: \"Cloverleaf Interchange\",\n    footprint: 5, capacity: 3, driverIntuitiveness: 4,\n    note: \"Uses full loop ramps to handle every movement without a single signal, at the cost of a very large footprint and the classic cloverleaf problem: a vehicle exiting one loop ramp merges almost immediately with a vehicle entering the next, forcing a weaving maneuver addressed with collector-distributor roads (see Chapter 8).\"\n  },\n  {\n    key: \"directional\",\n    name: \"Directional / Semi-Directional Interchange\",\n    footprint: 5, capacity: 5, driverIntuitiveness: 4,\n    note: \"Used at freeway-to-freeway junctions carrying very high volumes — flowing, high-speed ramps that keep every movement close to freeway speed, at the highest right-of-way and structural cost of any configuration in this list.\"\n  }\n]\n\nviewof gs_pick = Inputs.select(gs_types, { label: \"Interchange type\", format: t =&gt; t.name, value: gs_types[0] })\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow the calculation code\ngbAlert(\"good\", gs_pick.name + \":\", \" \" + gs_pick.note)\n\n\n\n\n\n\n\n\n\nShow the calculation code\nPlot.plot({\n  width: 500,\n  height: 220,\n  marginLeft: 130,\n  x: { label: \"← smaller/lower · larger/higher →\", domain: [0, 5], ticks: [] },\n  y: { label: null },\n  marks: [\n    Plot.barX([\n      { metric: \"Right-of-way footprint\", value: gs_pick.footprint },\n      { metric: \"Crossroad capacity\", value: gs_pick.capacity },\n      { metric: \"Driver intuitiveness\", value: gs_pick.driverIntuitiveness }\n    ], { x: \"value\", y: \"metric\", fill: gbPalette.violet })\n  ]\n})\n\n\n\n\n\n\n\n\nRatings are illustrative (1–5 scale) to show each configuration’s shape of trade-offs, not precise AASHTO metrics. The real decision (Green Book §10.9 and the warrants in §10.2) weighs projected crossroad and freeway volumes, available right-of-way, adjacent land use, and cost together — there is no single “best” interchange type independent of context.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#warrants-when-is-an-interchange-worth-it",
+    "href": "ch10-grade-separations.html#warrants-when-is-an-interchange-worth-it",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "11.3 Warrants: when is an interchange worth it?",
+    "text": "11.3 Warrants: when is an interchange worth it?\nGrade separation is, almost without exception, the single most expensive way to resolve a roadway crossing in this entire book — a structure, embankments or retaining walls, and (for a full interchange) an entire system of ramps. Section 10.2’s warrants exist to keep that cost honest: high crossing traffic volumes, a documented crash pattern at an existing at-grade crossing, unfavorable terrain that makes an at-grade solution impractical anyway, or — on a freeway specifically — the simple fact that a freeway’s whole purpose (uninterrupted, high-speed flow) is incompatible with any at-grade crossing at all, warrant included or not.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#ramp-design-the-connective-tissue",
+    "href": "ch10-grade-separations.html#ramp-design-the-connective-tissue",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "11.4 Ramp design: the connective tissue",
+    "text": "11.4 Ramp design: the connective tissue\nEvery interchange type above is really just a different arrangement of the same basic building block: a ramp, designed with its own speed-change (acceleration or deceleration) lane, its own minimum curve radius pulled from the Chapter 3 toolkit at a ramp-appropriate design speed, and a merge or diverge point engineered so a vehicle can smoothly join or leave the mainline traffic stream. Ramp design speed is typically well below the mainline freeway’s design speed — a driver is expected to be actively slowing down or speeding up through most of a ramp’s length, not holding a constant high speed the way they would on the freeway itself.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#stage-development-and-economics",
+    "href": "ch10-grade-separations.html#stage-development-and-economics",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "11.5 Stage development and economics",
+    "text": "11.5 Stage development and economics\nInterchanges are rarely built to their ultimate configuration on day one. Section 10.6 (Stage Development) and 10.7 (Economic Factors) address a very practical reality: a simple diamond interchange built today, on a corridor expected to grow substantially, can often be designed so that a more complex configuration (an SPDI, or additional loop ramps) can be added later without demolishing the original structure — trading a larger up-front cost for a smaller total lifecycle cost, or vice versa, depending on how confidently future volumes can be predicted.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "ch10-grade-separations.html#the-book-end-to-end",
+    "href": "ch10-grade-separations.html#the-book-end-to-end",
+    "title": "11  Chapter 10 — Grade Separations and Interchanges",
+    "section": "11.6 The book, end to end",
+    "text": "11.6 The book, end to end\nThat closes out all ten chapters of the Green Book’s core structure, in the same order the book itself presents them: from the conceptual framework that opens the book, through the design controls and physics that underpin everything else, out through cross sections and the four functional classes, and finally to the two ways roads resolve conflicting movements: intersections and grade-separated interchanges. See the References page for further reading and a glossary of terms used throughout this guide.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10 — Grade Separations and Interchanges</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "12  References & Glossary",
+    "section": "",
+    "text": "12.1 Glossary",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>References & Glossary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html#glossary",
+    "href": "references.html#glossary",
+    "title": "12  References & Glossary",
+    "section": "",
+    "text": "Design Speed\n\nA selected speed used to determine the geometric design features of a roadway — a design input, not necessarily the posted speed limit.\n\nDesign Vehicle\n\nThe largest vehicle expected to use a facility with considerable frequency; its turning radius and dimensions size curb returns, lane widths on curves, and turning roadways.\n\nFunctional Classification\n\nThe traditional system describing a roadway’s role in the network — freeway, arterial, collector, or local road/street.\n\nContext Classification\n\nA 2018-edition system describing the environment a roadway passes through (rural, rural town, suburban, urban, urban core), used alongside functional classification to guide flexible design decisions.\n\nSuperelevation (e)\n\nThe banking of a roadway on a horizontal curve, expressed as a percent cross slope, used to help counteract the outward (centrifugal) force on a turning vehicle.\n\nSide Friction Factor (f)\n\nThe portion of a vehicle’s required centripetal force supplied by tire-pavement friction rather than by superelevation; capped in design at a comfortable, skid-safe value.\n\nStopping Sight Distance (SSD)\n\nThe distance needed for a driver traveling at the design speed to perceive, react to, and brake to a stop before reaching a stationary object in the roadway.\n\nDecision Sight Distance\n\nA longer sight distance, beyond SSD, provided at complex locations (gores, multi-phase intersections) where a driver may need to detect, decide, and maneuver rather than simply brake.\n\nPassing Sight Distance (PSD)\n\nThe sight distance needed on a two-lane highway for a driver to safely initiate and complete a passing maneuver without conflicting with oncoming traffic.\n\nIntersection Sight Distance (ISD)\n\nThe sight distance needed along the major road, as seen from a stopped minor-road approach, for a driver to safely enter or cross the major road.\n\nK-Value\n\nThe rate of vertical curvature — the length of vertical curve, in feet, provided per percent of algebraic grade difference; \\(L = K \\times A\\).\n\nAccess Management\n\nThe practice of controlling the number, spacing, and design of driveways, intersections, and median openings along a roadway to balance mobility and access.\n\nChannelization\n\nThe use of painted markings or raised islands to separate and direct conflicting traffic movements at an intersection.\n\nGrade Separation\n\nA crossing of two roadways (or a roadway and a railway) at different elevations, eliminating at-grade conflict entirely.\n\nInterchange\n\nA system of ramps connecting two grade-separated roadways, allowing traffic to move between them.\n\nWeaving\n\nThe crossing of traffic streams moving in the same general direction, typically occurring between closely-spaced freeway ramps.\n\nLevel of Service (LOS)\n\nA letter grade (A through F) describing the quality of traffic flow experienced by users of a facility, from free-flow (A) to severely congested (F).\n\nDegree of Curve\n\nAn alternate way to express curve sharpness — the central angle subtended by a 100-ft chord (or arc, depending on definition) along a horizontal curve.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>References & Glossary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html#further-reading",
+    "href": "references.html#further-reading",
+    "title": "12  References & Glossary",
+    "section": "12.2 Further Reading",
+    "text": "12.2 Further Reading\n\nAASHTO. A Policy on Geometric Design of Highways and Streets, 7th Edition, 2018 (the “Green Book”).\nNCHRP Report 400: Determination of Stopping Sight Distances, Transportation Research Board.\nNCHRP Report 605: Passing Sight Distance Criteria, Transportation Research Board.\nGlennon, J. C. New and Improved Model of Passing Sight Distance on Two-Lane Highways.\nHassan, Y., S. M. Easa, and A. O. Abd El Halim. Passing Sight Distance on Two-Lane Highways.\nTRB Highway Capacity Manual — referenced throughout the Green Book for traffic operations analysis across all modes.\nAASHTO Highway Safety Manual — referenced throughout the Green Book for crash frequency and severity estimation.\n\n\n\n\n\n\n\nCautionDisclaimer\n\n\n\nThis site is an independent educational resource created for learning purposes. It is not published, endorsed, or reviewed by AASHTO, and is not affiliated with AASHTO in any way. All equations, design values, and terminology are presented in good faith and cross-checked against the cited edition, but errors are possible — always verify against the official Green Book before using any value for real design work. Nothing on this site constitutes engineering advice. Every chapter summary on this site was written independently, in the author’s own words and structure, and does not reproduce the source text.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>References & Glossary</span>"
+    ]
+  }
+]

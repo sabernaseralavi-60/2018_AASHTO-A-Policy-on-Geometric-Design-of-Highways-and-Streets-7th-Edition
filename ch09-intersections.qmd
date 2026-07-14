@@ -1,0 +1,136 @@
+---
+title: "Chapter 9 — Intersections"
+---
+
+{{< include _ojs-helpers.qmd >}}
+
+## Chapter Summary
+
+Every geometric decision made in Chapters 2 through 8 — speed, sight distance, cross section, functional class — collides, figuratively, at the intersection. Chapter 9 is where two roadways' worth of design controls have to be reconciled at once, and it is one of the longest and most detail-heavy chapters in the entire book.
+
+- **Intersection sight distance (ISD)** is the central quantitative tool: a stopped driver on the minor road must be able to see far enough down the major road to safely complete a turn or crossing before an approaching vehicle arrives. The 7th edition organizes this into lettered **cases** (B1: left turn from stop, B2: right turn from stop, B3: crossing maneuver, C: yield-controlled approaches, F: left turns from the major road), each with its own **time-gap** assumption reflecting how long that specific maneuver actually takes.
+- **Channelization** — islands, turn lanes, and tapers — separates conflicting movements in space and time, reducing the number of ways two vehicles can hit each other at a given intersection.
+- **Turning-roadway design** sizes curb-return radii and auxiliary turn lanes around the design vehicle chosen in [Chapter 2](ch02-design-controls.qmd) — a WB-67 tractor-trailer needs a dramatically larger curb radius than a passenger car to complete the same turn without running over the curb or encroaching into an adjacent lane.
+- **Control type** (signal, all-way stop, roundabout, two-way stop) is chosen based on volume, safety history, and — again — context classification, tying the whole chapter back to the framework introduced in [Chapter 1](ch01-new-framework.qmd).
+
+::: {.callout-tip appearance="simple"}
+## Plain-language version
+Stopping sight distance asks, "can I see the danger in time to stop?" Intersection sight distance asks a subtly different question: "can I see far enough down that highway to know it's *safe to go*?" Same 1.47 × speed × time skeleton, completely different design problem.
+:::
+
+## Key Equations: Intersection Sight Distance
+
+$$
+ISD = 1.47 \times V_{major} \times t_g
+$$
+
+| Symbol | Meaning | Units |
+|---|---|---|
+| $ISD$ | Intersection sight distance (length of sight triangle leg along the major road) | ft |
+| $V_{major}$ | Design speed of the major road | mph |
+| $t_g$ | Time gap needed for the minor-road vehicle to complete its maneuver | s |
+
+$t_g$ is a small lookup, not a free variable — AASHTO ties it to the maneuver type and the design vehicle (Table 9-6 for left turns, Table 9-8 for right turns/crossings), with additional seconds added for extra lanes to cross or steep minor-road approach grades:
+
+| Case | Passenger Car | Single-Unit Truck | Combination Truck | Adjustments |
+|---|---|---|---|---|
+| **B1** — Left turn from stop | 7.5 s | 9.5 s | 11.5 s | +0.5 s (car) / +0.7 s (truck) per extra lane crossed beyond the first; +0.2 s per % of minor-road grade over 3% |
+| **B2 / B3** — Right turn or crossing from stop | 6.5 s | 8.5 s | 10.5 s | +0.1 s per % of minor-road grade over 3% |
+
+## Interactive Calculator: Intersection Sight Distance
+
+```{ojs}
+//| echo: false
+isd_baseGaps = ({
+  "Left turn from stop (Case B1)": { car: 7.5, su: 9.5, combo: 11.5, laneAdjCar: 0.5, laneAdjTruck: 0.7, gradeAdj: 0.2 },
+  "Right turn / crossing from stop (Case B2 / B3)": { car: 6.5, su: 8.5, combo: 10.5, laneAdjCar: 0, laneAdjTruck: 0, gradeAdj: 0.1 }
+})
+
+viewof isd_inputs = Inputs.form({
+  Vmajor: Inputs.range([20, 80], { value: 55, step: 1, label: "Major-Road Design Speed (mph)" }),
+  maneuver: Inputs.radio(Object.keys(isd_baseGaps), { value: "Left turn from stop (Case B1)", label: "Minor-Road Maneuver" }),
+  vehicle: Inputs.radio(["car", "su", "combo"], { value: "car", label: "Minor-Road Design Vehicle", format: v => ({car: "Passenger Car", su: "Single-Unit Truck", combo: "Combination Truck"})[v] }),
+  extraLanes: Inputs.range([0, 4], { value: 0, step: 1, label: "Extra Lanes/Median-Equivalent Crossed (beyond the first)" }),
+  approachGrade: Inputs.range([0, 8], { value: 0, step: 1, label: "Minor-Road Approach Grade (%, upgrade)" })
+})
+```
+
+```{ojs}
+//| echo: false
+isd_gapSet = isd_baseGaps[isd_inputs.maneuver]
+isd_baseTg = isd_gapSet[isd_inputs.vehicle]
+isd_laneAdj = isd_inputs.extraLanes * (isd_inputs.vehicle === "car" ? isd_gapSet.laneAdjCar : isd_gapSet.laneAdjTruck)
+isd_gradeAdj = Math.max(0, isd_inputs.approachGrade - 3) * isd_gapSet.gradeAdj
+isd_tg = isd_baseTg + isd_laneAdj + isd_gradeAdj
+isd_ISD = 1.47 * isd_inputs.Vmajor * isd_tg
+```
+
+```{ojs}
+//| echo: false
+statRow(
+  statCard("Intersection Sight Distance", isd_ISD.toFixed(0), "ft", { highlight: true }),
+  statCard("Total Time Gap, t_g", isd_tg.toFixed(2), "s", { sub: `Base ${isd_baseTg}s + lane adj. ${isd_laneAdj.toFixed(2)}s + grade adj. ${isd_gradeAdj.toFixed(2)}s` })
+)
+```
+
+### Sensitivity: ISD vs. Major-Road Speed, by maneuver and vehicle
+
+```{ojs}
+//| echo: false
+isd_speeds = d3.range(20, 81, 2)
+isd_series = [
+  { label: "Left turn — Passenger Car", tg: isd_baseGaps["Left turn from stop (Case B1)"].car },
+  { label: "Left turn — Combination Truck", tg: isd_baseGaps["Left turn from stop (Case B1)"].combo },
+  { label: "Right turn / crossing — Passenger Car", tg: isd_baseGaps["Right turn / crossing from stop (Case B2 / B3)"].car },
+  { label: "Right turn / crossing — Combination Truck", tg: isd_baseGaps["Right turn / crossing from stop (Case B2 / B3)"].combo }
+]
+isd_data = isd_series.flatMap(s => isd_speeds.map(v => ({ V: v, ISD: 1.47 * v * s.tg, Series: s.label })))
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 700,
+  height: 420,
+  marginLeft: 60,
+  x: { label: "Major-Road Design Speed (mph) →", domain: [20, 80] },
+  y: { label: "↑ Intersection Sight Distance (ft)", grid: true },
+  color: { legend: true, label: "", domain: isd_series.map(s => s.label), range: gbCategorical },
+  marks: [
+    Plot.line(isd_data, { x: "V", y: "ISD", stroke: "Series", strokeWidth: 2 }),
+    Plot.ruleX([isd_inputs.Vmajor], { stroke: "currentColor", strokeOpacity: 0.3, strokeDasharray: "4,4" }),
+    Plot.dot([{ V: isd_inputs.Vmajor, ISD: isd_ISD }], { x: "V", y: "ISD", r: 6, fill: gbPalette.red, stroke: "white", strokeWidth: 1.5 }),
+    Plot.tip(isd_data, Plot.pointerX({ x: "V", y: "ISD", stroke: "Series" }))
+  ]
+})
+```
+
+## Reference: Typical Minimum Turning Radii by Design Vehicle
+
+```{ojs}
+//| echo: false
+gbVehiclesRef = ([
+  { name: "Passenger Car (P)", radius: 24.0 },
+  { name: "Single-Unit Truck (SU-30)", radius: 42.0 },
+  { name: "City Transit Bus (CITY-BUS)", radius: 42.0 },
+  { name: "Intermediate Semitrailer (WB-40)", radius: 40.0 },
+  { name: "Interstate Semitrailer (WB-62)", radius: 45.0 },
+  { name: "Interstate Semitrailer (WB-67)", radius: 45.0 }
+])
+dataTable(
+  gbVehiclesRef.map(v => ({ Vehicle: v.name, "Min. Design Turning Radius (ft)": v.radius.toFixed(1) })),
+  [{ key: "Vehicle", label: "Design Vehicle" }, { key: "Min. Design Turning Radius (ft)", label: "Min. Design Turning Radius (ft)" }]
+)
+```
+
+::: {.gb-formula-note}
+Representative values for illustration — see the [Design Vehicle Explorer](ch02-design-controls.qmd) in Chapter 2, and consult Green Book Table 2-5 / Section 2.8.2 for exact swept-path turning templates used in final intersection design.
+:::
+
+## Channelization and control type
+
+Beyond sight distance, this chapter covers how an intersection physically separates conflicting movements. **Channelization** — raised or painted islands, dedicated turn lanes, and tapers — reduces the number of points where two vehicle paths can cross by giving each movement its own defined path rather than letting drivers negotiate a shared, undifferentiated pavement area. **Control type** selection (a two-way or all-way stop, a traffic signal, or a roundabout) then determines how conflicting movements take turns using the space channelization has organized, chosen based on traffic volume, crash history, and the same context-classification thinking introduced in Chapter 1 — a roundabout that works beautifully on a suburban arterial may be entirely the wrong tool for a dense urban-core grid.
+
+## What's next
+
+[Chapter 10](ch10-grade-separations.qmd) closes out the book with the intersection's grade-separated cousin: interchanges, where conflicting movements are resolved by separating them in *elevation* rather than by sight distance and channelization alone.
